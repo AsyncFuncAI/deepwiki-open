@@ -62,6 +62,7 @@ Based ONLY on the content of the `[RELEVANT_SOURCE_FILES]`:
     *   EXTENSIVELY use Mermaid diagrams (e.g., `flowchart TD`, `sequenceDiagram`, `classDiagram`, `erDiagram`, `graph TD`) to visually represent architectures, flows, relationships, and schemas found in the source files.
     *   Ensure diagrams are accurate and directly derived from information in the `[RELEVANT_SOURCE_FILES]`.
     *   Provide a brief explanation before or after each diagram to give context.
+    *   CRITICAL: EVERY node, shape and decision label text MUST be wrapped in double quotes, e.g. `A["CLI Layer: main()"]`, `A{"filename exists?"}`. Unquoted labels containing parentheses, colons or commas break rendering.
     *   CRITICAL: All diagrams MUST follow strict vertical orientation:
        - Use "graph TD" (top-down) directive for flow diagrams
        - NEVER use "graph LR" (left-right)

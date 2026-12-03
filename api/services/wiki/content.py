@@ -11,6 +11,8 @@ import re
 from dataclasses import dataclass
 from urllib.parse import quote
 
+from api.mermaid_guard import sanitize_content as _sanitize_mermaid_content
+
 
 @dataclass
 class RepoUrlContext:
@@ -163,5 +165,8 @@ def post_process_wiki_content(
 
     # 5. Strip a redundant empty "()" after a completed link.
     processed = _STRAY_PARENS_RE.sub(r"\1", processed)
+
+    # 6. Quote mermaid node labels that would otherwise break rendering.
+    processed = _sanitize_mermaid_content(processed)
 
     return processed
