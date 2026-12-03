@@ -44,6 +44,11 @@ from api.services.wiki.prompts import (
     build_structure_prompt,
 )
 
+from api.mermaid_guard import (
+    MERMAID_REPAIR_INSTRUCTION,
+    blocks_needing_repair,
+    merge_repaired_content,
+)
 from api.logger import get_logger
 
 logger = get_logger(__name__)
@@ -401,4 +406,44 @@ async def _generate_page(task: WikiTask, page: WikiPage) -> WikiPage:
 
     content = _strip_markdown_fences(content)
     content = post_process_wiki_content(content, list(page.filePaths), ctx)
+    content = await _repair_broken_mermaid_diagrams(task, page, chat_request, content)
     return page.model_copy(update={"content": content})
+
+
+async def _repair_broken_mermaid_diagrams(
+    task: WikiTask, page: WikiPage, chat_request: ChatCompletionRequest, content: str
+) -> str:
+    broken = blocks_needing_repair(content)
+    if not broken:
+        return content
+    logger.info(
+        "Page %s: %d mermaid diagram(s) failed validation, requesting repair",
+        page.id,
+        len(broken),
+    )
+    repaired_content = content
+    r = task.request
+    for old_block, errors in broken:
+        repair_prompt = f"{MERMAID_REPAIR_INSTRUCTION}\n\n{errors[0]}\n\n{old_block}"
+        repair_request = ChatCompletionRequest(
+            repo_url=r.repo_url,
+            type=r.type,
+            token=r.token,
+            provider=r.provider,
+            model=r.model,
+            language=r.language,
+            excluded_dirs=r.excluded_dirs,
+            excluded_files=r.excluded_files,
+            included_dirs=r.included_dirs,
+            included_files=r.included_files,
+            messages=[ChatMessage(role="user", content=repair_prompt)],
+        )
+        repaired = ""
+        try:
+            async for chunk in await research_chat(repair_request):
+                repaired += chunk
+        except Exception as e:  # noqa: BLE001
+            logger.warning("Mermaid repair for page %s failed: %s", page.id, e)
+            continue
+        repaired_content = merge_repaired_content(repaired_content, old_block, repaired)
+    return repaired_content
