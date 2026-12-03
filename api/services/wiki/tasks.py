@@ -413,7 +413,6 @@ async def _generate_page(task: WikiTask, page: WikiPage) -> WikiPage:
 async def _repair_broken_mermaid_diagrams(
     task: WikiTask, page: WikiPage, chat_request: ChatCompletionRequest, content: str
 ) -> str:
-    """One model round-trip per diagram that still fails validation after sanitizing."""
     broken = blocks_needing_repair(content)
     if not broken:
         return content
@@ -443,7 +442,7 @@ async def _repair_broken_mermaid_diagrams(
         try:
             async for chunk in await research_chat(repair_request):
                 repaired += chunk
-        except Exception as e:  # noqa: BLE001 - repair is best-effort, keep sanitized block
+        except Exception as e:  # noqa: BLE001
             logger.warning("Mermaid repair for page %s failed: %s", page.id, e)
             continue
         repaired_content = merge_repaired_content(repaired_content, old_block, repaired)

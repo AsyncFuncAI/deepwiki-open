@@ -1,26 +1,4 @@
 #!/usr/bin/env python3
-"""E2E: echter Wiki-Task-Lauf gegen gepatchtes DeepWiki (Patch 0004).
-
-Läuft gegen das echte Produkt (Container mit gepatchtem Source, echter
-litellm-Proxy als LLM/Embedding-Backend, echtes öffentliches GitHub-Repo).
-Kein Stub, kein Mock (CLAUDE.md 5c).
-
-Ablauf:
-  1. POST /wiki/tasks für ein öffentliches Repo (Driver-Kontrakt).
-  2. Poll /wiki/tasks/{id} bis terminaler Status; Timeout konfigurierbar.
-  3. GET /api/wiki_cache (echte Route aus api/routers/wiki.py) und prüfe
-     jeden ```mermaid```-Block der Seiten mit api.mermaid_guard.diagram_errors
-     auf dem nach sanitize_content behandelten Text: dürfen keine Fehler
-     bleiben (Guard + Modell-Reparatur-Runde am Produktionslauf bewiesen).
-
-Env:
-  DEEPWIKI_API_URL       default http://127.0.0.1:8001
-  E2E_OWNER / E2E_REPO   default ulbi / SortImages (öffentlich, kein Token)
-  E2E_TASK_TIMEOUT_SECS  default 900
-  GITHUB_TOKEN           optional (öffentliches Repo)
-
-Exit 0 nur wenn alle Schritte PASS.
-"""
 
 import json
 import os

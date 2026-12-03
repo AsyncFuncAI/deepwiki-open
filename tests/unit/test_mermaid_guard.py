@@ -1,12 +1,3 @@
-"""Unit-Tests fuer api/mermaid_guard (Mermaid-Sanitizer + Validierung).
-
-Portiert aus helm/Wiki/tests/test_mermaid_guard.py (Patch 0004). Befund
-2026-11-30: generierte Diagramme enthalten unquotierte Node-Labels mit
-Sonderzeichen (`CLI[CLI Layer: main()]`) — Mermaid bricht dort mit
-Syntaxfehler. Kasuistik entnommen aus dem echten Wiki-Cache von
-ulbi/SortImages.
-"""
-
 import textwrap
 
 from api import mermaid_guard as mg
