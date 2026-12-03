@@ -41,10 +41,8 @@ class LiteLLMClient(OpenAIClient):
             resolved_base_url = f"{resolved_base_url.rstrip('/')}/v1"
         super().__init__(
             api_key=api_key,
-            chat_completion_parser=chat_completion_parser,
             input_type=input_type,
             base_url=resolved_base_url,
-            env_base_url_name=env_base_url_name,
             env_api_key_name=env_api_key_name,
         )
 
