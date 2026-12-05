@@ -183,13 +183,16 @@ class OpenAIChatStreamer(_OpenAICompatStreamer):
     def __init__(self, *, model: str, model_config: MODEL_CFG):
         if not OPENAI_API_KEY:
             logger.warning("OPENAI_API_KEY not configured, but continuing with request")
+        self._model_config = model_config
 
         super().__init__(model=model, model_config=model_config)
 
     def _build_client(self):
         from api.clients import OpenAIClient
+        from api.config import get_provider_client_kwargs
 
-        return OpenAIClient()
+        client_kwargs = get_provider_client_kwargs("openai", self._model_config)
+        return OpenAIClient(**client_kwargs)
 
 
 class AzureChatStreamer(_OpenAICompatStreamer):
