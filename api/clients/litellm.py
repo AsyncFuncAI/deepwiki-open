@@ -8,25 +8,21 @@ from openai import AsyncOpenAI, OpenAI
 
 logger = logging.getLogger(__name__)
 
-# Parameters removed/renamed by AdalFlow 1.1.x with a migration note.
+# Migration notes for params adalflow renamed/removed across versions
+# (upstream DeepWiki issue #635).
 _REMOVED_PARAM_NOTES = {
     "chat_completion_parser": (
-        "removed from OpenAIClient.__init__ in adalflow 1.1.x "
-        "(replaced by internal Response-API parsing); dropping it"
+        "removed from OpenAIClient.__init__ in adalflow 1.1.x; "
+        "its internal Response-API parsing is used instead"
     ),
 }
 
 
 def forward_supported_kwargs(target, kwargs):
-    """Return (forwarded, dropped): kwargs filtered to what ``target`` accepts.
+    """Filter kwargs down to what the target callable/class accepts.
 
-    ``target`` may be a class (inspected via its __init__/__new__) or any
-    callable. AdalFlow changed OpenAIClient's constructor signature
-    between versions (1.0.x accepted chat_completion_parser but not
-    env_base_url_name; 1.1.x removed chat_completion_parser entirely —
-    see upstream DeepWiki issue #635), so forwarding blindly breaks on
-    every upgrade. Filtering here keeps construction working across
-    versions; kwargs that would be silently lost are logged.
+    Prevents TypeError on adalflow upgrades; dropped non-default kwargs
+    are logged instead of being silently lost.
     """
     supported = set(inspect.signature(target).parameters)
     forwarded = {}
@@ -75,22 +71,17 @@ class LiteLLMClient(OpenAIClient):
         )
         if not resolved_base_url.endswith("/v1"):
             resolved_base_url = f"{resolved_base_url.rstrip('/')}/v1"
-
-        # Forward only the kwargs this installed parent actually accepts,
-        # so upgrading adalflow no longer breaks LiteLLMClient
-        # construction (see forward_supported_kwargs).
-        super().__init__(
-            **forward_supported_kwargs(
-                OpenAIClient,
-                {
-                    "api_key": api_key,
-                    "chat_completion_parser": chat_completion_parser,
-                    "input_type": input_type,
-                    "base_url": resolved_base_url,
-                    "env_api_key_name": env_api_key_name,
-                },
-            )[0]
+        forwarded, _ = forward_supported_kwargs(
+            OpenAIClient,
+            {
+                "api_key": api_key,
+                "chat_completion_parser": chat_completion_parser,
+                "input_type": input_type,
+                "base_url": resolved_base_url,
+                "env_api_key_name": env_api_key_name,
+            },
         )
+        super().__init__(**forwarded)
 
     def init_sync_client(self):
         """

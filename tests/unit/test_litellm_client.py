@@ -1,19 +1,12 @@
-"""TDD tests for LiteLLMClient AdalFlow-signature compatibility.
-
-AdalFlow 1.1.x removed ``chat_completion_parser`` from
-``OpenAIClient.__init__`` (replaced by deprecated-but-ignored
-``non_streaming_chat_completion_parser``; parsing is internal now), and
-``env_base_url_name`` was never an OpenAIClient parameter at all.
-LiteLLMClient forwarded both blindly, so constructing it raised
-``TypeError`` — see DeepWiki issue #635.
+"""Tests for LiteLLMClient AdalFlow-signature compatibility (issue #635).
 
 Unit tests pin the dispatch helper against both parent signatures; the
-integration test constructs the real client against the actually
-installed adalflow version (that one failed with ``TypeError:
-... env_base_url_name`` before the fix).
+integration tests construct the real client against the installed
+adalflow version.
 """
 
-from types import SimpleNamespace
+import inspect
+import logging
 
 import pytest
 
@@ -63,10 +56,8 @@ ALL_KWARGS = {
     ids=["adalflow<=1.0", "adalflow>=1.1"],
 )
 def test_forwarding_never_includes_unsupported_kwargs(target):
-    forwarded, dropped = forward_supported_kwargs(target, dict(ALL_KWARGS))
-    unsupported = set(ALL_KWARGS) - set(
-        __import__("inspect").signature(target).parameters
-    )
+    forwarded, _ = forward_supported_kwargs(target, dict(ALL_KWARGS))
+    unsupported = set(ALL_KWARGS) - set(inspect.signature(target).parameters)
     assert unsupported.isdisjoint(set(forwarded))
 
 
@@ -96,12 +87,9 @@ def test_never_passes_env_base_url_name():
     assert "env_base_url_name" in dropped
 
 
-def test_no_warning_for_unsupported_default_args(caplog):
-    """Dropping an explicit None should not spam warnings."""
-    import logging
-
+def test_no_warning_for_unsupported_none_args(caplog):
     with caplog.at_level(logging.WARNING):
-        forward_supported_kwargs(
+        _, _ = forward_supported_kwargs(
             NewStyleOpenAIClient,
             {**ALL_KWARGS, "chat_completion_parser": None},
         )
@@ -110,11 +98,7 @@ def test_no_warning_for_unsupported_default_args(caplog):
     ]
 
 
-# --- Integration against the real installed adalflow ----------------------
-
-
 def test_real_installed_adalflow_constructs():
-    """Against the installed adalflow version, construction works."""
     from api.clients.litellm import LiteLLMClient
 
     client = LiteLLMClient(api_key="sk-test")
@@ -122,8 +106,6 @@ def test_real_installed_adalflow_constructs():
 
 
 def test_real_installed_adalflow_respects_env_base_url(monkeypatch):
-    """The env_base_url_name parameter resolves the URL even though the
-    parent never sees that kwarg."""
     from api.clients.litellm import LiteLLMClient
 
     monkeypatch.setenv("LITELLM_BASE_URL", "http://litellm.example:4000")
