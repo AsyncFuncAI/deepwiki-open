@@ -108,3 +108,27 @@ def test_load_json_config_falls_back_to_bundled_file(monkeypatch, tmp_path):
     embedder = config.load_json_config("embedder.json")
     assert "embedder" in embedder
     assert embedder["embedder"]["client_class"] == "OpenAIClient"
+
+
+def test_get_model_config_exposes_openai_provider_client_kwargs(monkeypatch):
+    from api import config
+    from api.clients import OpenAIClient
+
+    monkeypatch.setitem(
+        config.configs,
+        "providers",
+        {
+            "openai": {
+                "model_client": OpenAIClient,
+                "base_url": "https://custom-openai.example/v1",
+                "default_model": "gpt-4o",
+                "models": {"gpt-4o": {"temperature": 0.7}},
+            }
+        },
+    )
+
+    resolved = config.get_model_config("openai", "gpt-4o")
+    assert resolved["model_client"] is OpenAIClient
+    assert resolved["client_kwargs"] == {
+        "base_url": "https://custom-openai.example/v1"
+    }

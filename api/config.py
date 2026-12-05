@@ -27,6 +27,7 @@ logger = get_logger(__name__)
 
 # Get API keys from environment variables
 OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY")
+OPENAI_BASE_URL = os.environ.get("OPENAI_BASE_URL")
 LITELLM_API_KEY = os.environ.get("LITELLM_API_KEY")
 GOOGLE_API_KEY = os.environ.get("GOOGLE_API_KEY")
 OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY")
@@ -39,6 +40,8 @@ AWS_ROLE_ARN = os.environ.get("AWS_ROLE_ARN")
 # Set keys in environment (in case they're needed elsewhere in the code)
 if OPENAI_API_KEY:
     os.environ["OPENAI_API_KEY"] = OPENAI_API_KEY
+if OPENAI_BASE_URL:
+    os.environ["OPENAI_BASE_URL"] = OPENAI_BASE_URL
 if LITELLM_API_KEY:
     os.environ["LITELLM_API_KEY"] = LITELLM_API_KEY
 if GOOGLE_API_KEY:
@@ -410,6 +413,9 @@ def get_model_config(provider="google", model=None):
     result = {
         "model_client": model_client,
     }
+    client_kwargs = get_provider_client_kwargs(provider, model_params)
+    if client_kwargs:
+        result["client_kwargs"] = client_kwargs
 
     # Provider-specific adjustments
     if provider == "ollama":
@@ -423,6 +429,43 @@ def get_model_config(provider="google", model=None):
         result["model_kwargs"] = {"model": model, **model_params}
 
     return result
+
+
+def get_provider_client_kwargs(
+    provider: str, model_config: dict[str, Any] | None = None
+) -> dict[str, Any]:
+    """Extract client initialization kwargs configured for a provider or model."""
+    from api.clients.openai import clean_configured_url
+
+    provider_config = configs.get("providers", {}).get(provider, {})
+    client_kwargs: dict[str, Any] = {}
+
+    init_kwargs = provider_config.get("initialize_kwargs")
+    if isinstance(init_kwargs, dict):
+        for key, value in init_kwargs.items():
+            if key == "base_url":
+                cleaned = clean_configured_url(value)
+                if cleaned:
+                    client_kwargs["base_url"] = cleaned
+            elif (
+                isinstance(value, str)
+                and value.startswith("${")
+                and value.endswith("}")
+            ):
+                continue
+            else:
+                client_kwargs[key] = value
+
+    provider_base_url = clean_configured_url(provider_config.get("base_url"))
+    if provider_base_url and "base_url" not in client_kwargs:
+        client_kwargs["base_url"] = provider_base_url
+
+    if isinstance(model_config, dict):
+        model_base_url = clean_configured_url(model_config.get("base_url"))
+        if model_base_url:
+            client_kwargs["base_url"] = model_base_url
+
+    return client_kwargs
 
 
 def _should_process_file(
