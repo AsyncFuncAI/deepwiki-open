@@ -1,12 +1,13 @@
 import inspect
-import logging
 import os
 from typing import Callable, Optional
 
 from adalflow.components.model_client.openai_client import OpenAIClient
 from openai import AsyncOpenAI, OpenAI
 
-logger = logging.getLogger(__name__)
+from api.logger import get_logger
+
+logger = get_logger(__name__)
 
 # Migration notes for params adalflow renamed/removed across versions
 # (upstream DeepWiki issue #635).
