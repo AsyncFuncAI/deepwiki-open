@@ -1,8 +1,41 @@
+import inspect
 import os
 from typing import Callable, Optional
 
 from adalflow.components.model_client.openai_client import OpenAIClient
 from openai import AsyncOpenAI, OpenAI
+
+from api.logger import get_logger
+
+logger = get_logger(__name__)
+
+# Migration notes for params adalflow renamed/removed across versions
+# (upstream DeepWiki issue #635).
+_REMOVED_PARAM_NOTES = {
+    "chat_completion_parser": (
+        "removed from OpenAIClient.__init__ in adalflow 1.1.x; "
+        "its internal Response-API parsing is used instead"
+    ),
+}
+
+
+def forward_supported_kwargs(target, kwargs):
+    """Filter kwargs down to what the target callable/class accepts.
+
+    Prevents TypeError on adalflow upgrades; dropped non-default kwargs
+    are logged instead of being silently lost.
+    """
+    supported = set(inspect.signature(target).parameters)
+    forwarded = {}
+    for key, value in kwargs.items():
+        if key in supported:
+            forwarded[key] = value
+        elif value is not None:
+            note = _REMOVED_PARAM_NOTES.get(key, "not in target signature")
+            logger.warning(
+                "LiteLLMClient: parent does not accept %r (%s).", key, note
+            )
+    return forwarded, list(kwargs.keys() - forwarded.keys())
 
 
 class LiteLLMClient(OpenAIClient):
@@ -39,14 +72,17 @@ class LiteLLMClient(OpenAIClient):
         )
         if not resolved_base_url.endswith("/v1"):
             resolved_base_url = f"{resolved_base_url.rstrip('/')}/v1"
-        super().__init__(
-            api_key=api_key,
-            chat_completion_parser=chat_completion_parser,
-            input_type=input_type,
-            base_url=resolved_base_url,
-            env_base_url_name=env_base_url_name,
-            env_api_key_name=env_api_key_name,
+        forwarded, _ = forward_supported_kwargs(
+            OpenAIClient,
+            {
+                "api_key": api_key,
+                "chat_completion_parser": chat_completion_parser,
+                "input_type": input_type,
+                "base_url": resolved_base_url,
+                "env_api_key_name": env_api_key_name,
+            },
         )
+        super().__init__(**forwarded)
 
     def init_sync_client(self):
         """
