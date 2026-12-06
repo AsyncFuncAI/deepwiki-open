@@ -2,7 +2,7 @@
 
 ![DeepWiki Banner](screenshots/Deepwiki.png)
 
-**DeepWiki**는 제가 직접 구현한 프로젝트로, GitHub, GitLab 또는 BitBucket 저장소에 대해 아름답고 대화형 위키를 자동 생성합니다! 저장소 이름만 입력하면 DeepWiki가 다음을 수행합니다:
+**DeepWiki**는 제가 직접 구현한 프로젝트로, GitHub, GitLab, Bitbucket 또는 Gitee 저장소에 대해 아름답고 대화형 위키를 자동 생성합니다! 저장소 이름만 입력하면 DeepWiki가 다음을 수행합니다:
 
 1. 코드 구조 분석
 2. 포괄적인 문서 생성
@@ -19,7 +19,7 @@
 
 ## ✨ 주요 기능
 
-- **즉시 문서화**: 어떤 GitHub, GitLab 또는 BitBucket 저장소든 몇 초 만에 위키로 변환
+- **즉시 문서화**: 어떤 GitHub, GitLab, Bitbucket 또는 Gitee 저장소든 몇 초 만에 위키로 변환
 - **비공개 저장소 지원**: 개인 액세스 토큰으로 비공개 저장소 안전하게 접근
 - **스마트 분석**: AI 기반 코드 구조 및 관계 이해
 - **아름다운 다이어그램**: 아키텍처와 데이터 흐름을 시각화하는 자동 Mermaid 다이어그램
@@ -91,7 +91,7 @@ yarn dev
 #### 4단계: DeepWiki 사용하기!
 
 1. 브라우저에서 [http://localhost:3000](http://localhost:3000) 열기
-2. GitHub, GitLab 또는 Bitbucket 저장소 입력 (예: `https://github.com/openai/codex`, `https://github.com/microsoft/autogen`, `https://gitlab.com/gitlab-org/gitlab`, `https://bitbucket.org/redradish/atlassian_app_versions`)
+2. GitHub, GitLab, Bitbucket 또는 Gitee 저장소 입력 (예: `https://github.com/openai/codex`, `https://github.com/microsoft/autogen`, `https://gitlab.com/gitlab-org/gitlab`, `https://bitbucket.org/redradish/atlassian_app_versions`, `https://gitee.com/owner/repo`)
 3. 비공개 저장소인 경우 "+ 액세스 토큰 추가" 클릭 후 GitHub 또는 GitLab 개인 액세스 토큰 입력
 4. "Generate Wiki" 클릭 후 마법을 지켜보기!
 
@@ -99,7 +99,7 @@ yarn dev
 
 DeepWiki는 AI를 사용하여 다음을 수행합니다:
 
-1. GitHub, GitLab 또는 Bitbucket 저장소 복제 및 분석 (토큰 인증이 필요한 비공개 저장소 포함)
+1. GitHub, GitLab, Bitbucket 또는 Gitee 저장소 복제 및 분석 (토큰 인증이 필요한 비공개 저장소 포함)
 2. 스마트 검색을 위한 코드 임베딩 생성
 3. 문맥 인지 AI로 문서 생성 (Google Gemini, OpenAI, OpenRouter 또는 로컬 Ollama 모델 사용)
 4. 코드 관계를 설명하는 시각적 다이어그램 생성
@@ -109,7 +109,7 @@ DeepWiki는 AI를 사용하여 다음을 수행합니다:
 
 ```mermaid
 graph TD
-    A[사용자가 GitHub/GitLab/Bitbucket 저장소 입력] --> AA{비공개 저장소인가?}
+    A[사용자가 GitHub/GitLab/Bitbucket/Gitee 저장소 입력] --> AA{비공개 저장소인가?}
     AA -->|예| AB[액세스 토큰 추가]
     AA -->|아니오| B[저장소 복제]
     AB --> B
@@ -408,7 +408,7 @@ DeepResearch를 사용하려면 질문 제출 전 Ask 인터페이스에서 "Dee
 
 ### 생성 문제
 - **"위키 생성 오류"**: 아주 큰 저장소는 먼저 작은 저장소로 시도해 보세요
-- **"잘못된 저장소 형식"**: 유효한 GitHub, GitLab 또는 Bitbucket URL 형식인지 확인
+- **"잘못된 저장소 형식"**: 유효한 GitHub, GitLab, Bitbucket 또는 Gitee URL 형식인지 확인
 - **"저장소 구조를 가져올 수 없음"**: 비공개 저장소라면 적절한 권한의 개인 액세스 토큰을 입력했는지 확인
 - **"다이어그램 렌더링 오류"**: 앱이 자동으로 다이어그램 오류를 수정하려 시도합니다
 

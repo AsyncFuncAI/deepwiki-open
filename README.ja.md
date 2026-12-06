@@ -2,7 +2,7 @@
 
 ![DeepWiki バナー](screenshots/Deepwiki.png)
 
-**DeepWiki**は、GitHub、GitLab、または Bitbucket リポジトリのための美しくインタラクティブな Wiki を自動的に作成します！リポジトリ名を入力するだけで、DeepWiki は以下を行います：
+**DeepWiki**は、GitHub、GitLab、Bitbucket、または Gitee リポジトリのための美しくインタラクティブな Wiki を自動的に作成します！リポジトリ名を入力するだけで、DeepWiki は以下を行います：
 
 1. コード構造を分析
 2. 包括的なドキュメントを生成
@@ -19,7 +19,7 @@
 
 ## ✨ 特徴
 
-- **即時ドキュメント生成**: あらゆる GitHub、GitLab、または Bitbucket リポジトリを数秒で Wiki に変換
+- **即時ドキュメント生成**: あらゆる GitHub、GitLab、Bitbucket、または Gitee リポジトリを数秒で Wiki に変換
 - **プライベートリポジトリ対応**: 個人アクセストークンを使用してプライベートリポジトリに安全にアクセス
 - **スマート分析**: AI を活用したコード構造と関係の理解
 - **美しい図表**: アーキテクチャとデータフローを視覚化する自動 Mermaid 図
@@ -100,7 +100,7 @@ yarn dev
 #### ステップ 4: DeepWiki を使用！
 
 1. ブラウザで[http://localhost:3000](http://localhost:3000)を開く
-2. GitHub、GitLab、または Bitbucket リポジトリを入力（例：`https://github.com/openai/codex`、`https://github.com/microsoft/autogen`、`https://gitlab.com/gitlab-org/gitlab`、または`https://bitbucket.org/redradish/atlassian_app_versions`）
+2. GitHub、GitLab、Bitbucket、または Gitee リポジトリを入力（例：`https://github.com/openai/codex`、`https://github.com/microsoft/autogen`、`https://gitlab.com/gitlab-org/gitlab`、`https://bitbucket.org/redradish/atlassian_app_versions`、または`https://gitee.com/owner/repo`）
 3. プライベートリポジトリの場合は、「+ アクセストークンを追加」をクリックして GitHub または GitLab の個人アクセストークンを入力
 4. 「Wiki を生成」をクリックして、魔法が起こるのを見守りましょう！
 
@@ -108,7 +108,7 @@ yarn dev
 
 DeepWiki は AI を使用して：
 
-1. GitHub、GitLab、または Bitbucket リポジトリをクローンして分析（トークン認証によるプライベートリポジトリを含む）
+1. GitHub、GitLab、Bitbucket、または Gitee リポジトリをクローンして分析（トークン認証によるプライベートリポジトリを含む）
 2. スマート検索のためのコードの埋め込みを作成
 3. コンテキスト対応 AI でドキュメントを生成（Google Gemini、OpenAI、OpenRouter、またはローカル Ollama モデルを使用）
 4. コードの関係を説明する視覚的な図を作成
@@ -118,7 +118,7 @@ DeepWiki は AI を使用して：
 
 ```mermaid
 graph TD
-    A[ユーザーがGitHub/GitLab/Bitbucketリポジトリを入力] --> AA{プライベートリポジトリ?}
+    A[ユーザーがGitHub/GitLab/Bitbucket/Giteeリポジトリを入力] --> AA{プライベートリポジトリ?}
     AA -->|はい| AB[アクセストークンを追加]
     AA -->|いいえ| B[リポジトリをクローン]
     AB --> B
@@ -423,7 +423,7 @@ _DeepWiki の動作を見る！_
 ### 生成の問題
 
 - **「Wiki の生成中にエラーが発生しました」**: 非常に大きなリポジトリの場合は、まず小さいものから試してみてください
-- **「無効なリポジトリ形式」**: 有効な GitHub、GitLab、または Bitbucket URL の形式を使用していることを確認
+- **「無効なリポジトリ形式」**: 有効な GitHub、GitLab、Bitbucket、または Gitee URL の形式を使用していることを確認
 - **「リポジトリ構造を取得できませんでした」**: プライベートリポジトリの場合、適切な権限を持つ有効な個人アクセストークンを入力したことを確認
 - **「図のレンダリングエラー」**: アプリは自動的に壊れた図を修正しようとします
 
