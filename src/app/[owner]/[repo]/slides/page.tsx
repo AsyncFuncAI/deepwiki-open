@@ -1181,7 +1181,7 @@ Please return ONLY the HTML with no markdown formatting or code blocks. Just the
                 href={`/${owner}/${repo}${window.location.search}`}
                 className="flex items-center text-[var(--foreground)] hover:text-[var(--accent-primary)] transition-colors"
               >
-                <FaArrowLeft className="mr-2" />
+                <FaArrowLeft className="me-2" />
                 <span>{messages.slides?.backToWiki || 'Back to Wiki'}</span>
               </Link>
               <h1 className="text-xl font-bold text-[var(--accent-primary)]">
@@ -1251,7 +1251,7 @@ Please return ONLY the HTML with no markdown formatting or code blocks. Just the
             </div>
 
             {/* Navigation controls */}
-            <div className={`flex items-center justify-between ${isFullscreen ? 'fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-[#0d1117]/80 px-6 py-3 rounded-full z-10 shadow-lg' : 'mt-4'}`}>
+            <div className={`flex items-center justify-between ${isFullscreen ? 'fixed bottom-6 start-1/2 transform -translate-x-1/2 bg-[#0d1117]/80 px-6 py-3 rounded-full z-10 shadow-lg' : 'mt-4'}`}>
               <button
                 onClick={goToPrevSlide}
                 disabled={currentSlideIndex === 0}
@@ -1275,7 +1275,7 @@ Please return ONLY the HTML with no markdown formatting or code blocks. Just the
               {isFullscreen && (
                 <button
                   onClick={toggleFullscreen}
-                  className="p-2 ml-4 rounded-md bg-[var(--accent-primary)]/10 text-[var(--accent-primary)] hover:bg-[var(--accent-primary)]/20 transition-colors"
+                  className="p-2 ms-4 rounded-md bg-[var(--accent-primary)]/10 text-[var(--accent-primary)] hover:bg-[var(--accent-primary)]/20 transition-colors"
                   title={messages.slides?.fullscreen || 'Exit Fullscreen'}
                 >
                   <FaTimes />

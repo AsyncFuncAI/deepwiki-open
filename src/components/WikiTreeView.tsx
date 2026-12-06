@@ -73,21 +73,21 @@ const WikiTreeView: React.FC<WikiTreeViewProps> = ({
     return (
       <div key={sectionId} className="mb-2">
         <button
-          className={`flex items-center w-full text-left px-2 py-1.5 rounded-md text-sm font-medium text-[var(--foreground)] hover:bg-[var(--background)]/70 transition-colors ${
+          className={`flex items-center w-full text-start px-2 py-1.5 rounded-md text-sm font-medium text-[var(--foreground)] hover:bg-[var(--background)]/70 transition-colors ${
             level === 0 ? 'bg-[var(--background)]/50' : ''
           }`}
           onClick={(e) => toggleSection(sectionId, e)}
         >
           {isExpanded ? (
-            <FaChevronDown className="mr-2 text-xs" />
+            <FaChevronDown className="me-2 text-xs" />
           ) : (
-            <FaChevronRight className="mr-2 text-xs" />
+            <FaChevronRight className="me-2 text-xs" />
           )}
           <span className="truncate">{section.title}</span>
         </button>
 
         {isExpanded && (
-          <div className={`ml-4 mt-1 space-y-1 ${level > 0 ? 'pl-2 border-l border-[var(--border-color)]/30' : ''}`}>
+          <div className={`ms-4 mt-1 space-y-1 ${level > 0 ? 'ps-2 border-l border-[var(--border-color)]/30' : ''}`}>
             {/* Render pages in this section */}
             {section.pages.map(pageId => {
               const page = wikiStructure.pages.find(p => p.id === pageId);
@@ -96,7 +96,7 @@ const WikiTreeView: React.FC<WikiTreeViewProps> = ({
               return (
                 <button
                   key={pageId}
-                  className={`w-full text-left px-3 py-1.5 rounded-md text-sm transition-colors ${
+                  className={`w-full text-start px-3 py-1.5 rounded-md text-sm transition-colors ${
                     currentPageId === pageId
                       ? 'bg-[var(--accent-primary)]/20 text-[var(--accent-primary)] border border-[var(--accent-primary)]/30'
                       : 'text-[var(--foreground)] hover:bg-[var(--background)] border border-transparent'
@@ -105,7 +105,7 @@ const WikiTreeView: React.FC<WikiTreeViewProps> = ({
                 >
                   <div className="flex items-center">
                     <div
-                      className={`w-2 h-2 rounded-full mr-2 flex-shrink-0 ${
+                      className={`w-2 h-2 rounded-full me-2 flex-shrink-0 ${
                         page.importance === 'high'
                           ? 'bg-[#9b7cb9]'
                           : page.importance === 'medium'
@@ -137,7 +137,7 @@ const WikiTreeView: React.FC<WikiTreeViewProps> = ({
         {wikiStructure.pages.map(page => (
           <li key={page.id}>
             <button
-              className={`w-full text-left px-3 py-2 rounded-md text-sm transition-colors ${
+              className={`w-full text-start px-3 py-2 rounded-md text-sm transition-colors ${
                 currentPageId === page.id
                   ? 'bg-[var(--accent-primary)]/20 text-[var(--accent-primary)] border border-[var(--accent-primary)]/30'
                   : 'text-[var(--foreground)] hover:bg-[var(--background)] border border-transparent'
@@ -146,7 +146,7 @@ const WikiTreeView: React.FC<WikiTreeViewProps> = ({
             >
               <div className="flex items-center">
                 <div
-                  className={`w-2 h-2 rounded-full mr-2 flex-shrink-0 ${
+                  className={`w-2 h-2 rounded-full me-2 flex-shrink-0 ${
                     page.importance === 'high'
                       ? 'bg-[#9b7cb9]'
                       : page.importance === 'medium'

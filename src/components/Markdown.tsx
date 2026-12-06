@@ -52,10 +52,10 @@ const Markdown: React.FC<MarkdownProps> = ({ content }) => {
       return <h4 className="text-sm font-semibold mt-3 mb-2 dark:text-white" {...props}>{children}</h4>;
     },
     ul({ children, ...props }: { children?: React.ReactNode }) {
-      return <ul className="list-disc pl-6 mb-4 text-sm dark:text-white space-y-2" {...props}>{children}</ul>;
+      return <ul className="list-disc ps-6 mb-4 text-sm dark:text-white space-y-2" {...props}>{children}</ul>;
     },
     ol({ children, ...props }: { children?: React.ReactNode }) {
-      return <ol className="list-decimal pl-6 mb-4 text-sm dark:text-white space-y-2" {...props}>{children}</ol>;
+      return <ol className="list-decimal ps-6 mb-4 text-sm dark:text-white space-y-2" {...props}>{children}</ol>;
     },
     li({ children, ...props }: { children?: React.ReactNode }) {
       return <li className="mb-2 text-sm leading-relaxed dark:text-white" {...props}>{children}</li>;
@@ -76,7 +76,7 @@ const Markdown: React.FC<MarkdownProps> = ({ content }) => {
     blockquote({ children, ...props }: { children?: React.ReactNode }) {
       return (
         <blockquote
-          className="border-l-4 border-gray-300 dark:border-gray-700 pl-4 py-1 text-gray-700 dark:text-gray-300 italic my-4 text-sm"
+          className="border-l-4 border-gray-300 dark:border-gray-700 ps-4 py-1 text-gray-700 dark:text-gray-300 italic my-4 text-sm"
           {...props}
         >
           {children}
@@ -104,7 +104,7 @@ const Markdown: React.FC<MarkdownProps> = ({ content }) => {
     th({ children, ...props }: { children?: React.ReactNode }) {
       return (
         <th
-          className="px-4 py-3 text-left font-medium text-gray-700 dark:text-gray-300"
+          className="px-4 py-3 text-start font-medium text-gray-700 dark:text-gray-300"
           {...props}
         >
           {children}

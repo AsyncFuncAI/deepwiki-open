@@ -311,6 +311,7 @@ def load_lang_config():
             "pt-br": "Brazilian Portuguese (Português Brasileiro)",
             "fr": "Français (French)",
             "ru": "Русский (Russian)",
+            "ar": "العربية (Arabic)",
         },
         "default": "en",
     }

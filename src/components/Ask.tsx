@@ -1138,7 +1138,7 @@ const Ask: React.FC<AskProps> = ({
                         <FaChevronRight size={12} />
                       </button>
 
-                      <div className="text-xs text-gray-600 dark:text-gray-400 ml-2">
+                      <div className="text-xs text-gray-600 dark:text-gray-400 ms-2">
                         {researchStages[currentStageIndex]?.title || `Stage ${currentStageIndex + 1}`}
                       </div>
                     </div>
@@ -1181,16 +1181,16 @@ const Ask: React.FC<AskProps> = ({
               </span>
             </div>
             {deepResearch && (
-              <div className="mt-2 text-xs text-gray-500 dark:text-gray-400 pl-5">
+              <div className="mt-2 text-xs text-gray-500 dark:text-gray-400 ps-5">
                 <div className="flex flex-col space-y-1">
                   {researchIteration === 0 && (
                     <>
                       <div className="flex items-center">
-                        <div className="w-2 h-2 bg-blue-500 rounded-full mr-2"></div>
+                        <div className="w-2 h-2 bg-blue-500 rounded-full me-2"></div>
                         <span>Creating research plan...</span>
                       </div>
                       <div className="flex items-center">
-                        <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
+                        <div className="w-2 h-2 bg-green-500 rounded-full me-2"></div>
                         <span>Identifying key areas to investigate...</span>
                       </div>
                     </>
@@ -1198,11 +1198,11 @@ const Ask: React.FC<AskProps> = ({
                   {researchIteration === 1 && (
                     <>
                       <div className="flex items-center">
-                        <div className="w-2 h-2 bg-blue-500 rounded-full mr-2"></div>
+                        <div className="w-2 h-2 bg-blue-500 rounded-full me-2"></div>
                         <span>Exploring first research area in depth...</span>
                       </div>
                       <div className="flex items-center">
-                        <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
+                        <div className="w-2 h-2 bg-green-500 rounded-full me-2"></div>
                         <span>Analyzing code patterns and structures...</span>
                       </div>
                     </>
@@ -1210,11 +1210,11 @@ const Ask: React.FC<AskProps> = ({
                   {researchIteration === 2 && (
                     <>
                       <div className="flex items-center">
-                        <div className="w-2 h-2 bg-amber-500 rounded-full mr-2"></div>
+                        <div className="w-2 h-2 bg-amber-500 rounded-full me-2"></div>
                         <span>Investigating remaining questions...</span>
                       </div>
                       <div className="flex items-center">
-                        <div className="w-2 h-2 bg-purple-500 rounded-full mr-2"></div>
+                        <div className="w-2 h-2 bg-purple-500 rounded-full me-2"></div>
                         <span>Connecting findings from previous iterations...</span>
                       </div>
                     </>
@@ -1222,11 +1222,11 @@ const Ask: React.FC<AskProps> = ({
                   {researchIteration === 3 && (
                     <>
                       <div className="flex items-center">
-                        <div className="w-2 h-2 bg-indigo-500 rounded-full mr-2"></div>
+                        <div className="w-2 h-2 bg-indigo-500 rounded-full me-2"></div>
                         <span>Exploring deeper connections...</span>
                       </div>
                       <div className="flex items-center">
-                        <div className="w-2 h-2 bg-blue-500 rounded-full mr-2"></div>
+                        <div className="w-2 h-2 bg-blue-500 rounded-full me-2"></div>
                         <span>Analyzing complex patterns...</span>
                       </div>
                     </>
@@ -1234,11 +1234,11 @@ const Ask: React.FC<AskProps> = ({
                   {researchIteration === 4 && (
                     <>
                       <div className="flex items-center">
-                        <div className="w-2 h-2 bg-teal-500 rounded-full mr-2"></div>
+                        <div className="w-2 h-2 bg-teal-500 rounded-full me-2"></div>
                         <span>Refining research conclusions...</span>
                       </div>
                       <div className="flex items-center">
-                        <div className="w-2 h-2 bg-cyan-500 rounded-full mr-2"></div>
+                        <div className="w-2 h-2 bg-cyan-500 rounded-full me-2"></div>
                         <span>Addressing remaining edge cases...</span>
                       </div>
                     </>
@@ -1246,11 +1246,11 @@ const Ask: React.FC<AskProps> = ({
                   {researchIteration >= 5 && (
                     <>
                       <div className="flex items-center">
-                        <div className="w-2 h-2 bg-purple-500 rounded-full mr-2"></div>
+                        <div className="w-2 h-2 bg-purple-500 rounded-full me-2"></div>
                         <span>Finalizing comprehensive answer...</span>
                       </div>
                       <div className="flex items-center">
-                        <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
+                        <div className="w-2 h-2 bg-green-500 rounded-full me-2"></div>
                         <span>Synthesizing all research findings...</span>
                       </div>
                     </>
@@ -1310,7 +1310,7 @@ const Ask: React.FC<AskProps> = ({
               ref={buttonRef}
               type="submit"
               disabled={isLoading || !question.trim()}
-              className={`absolute right-3 top-1/2 transform -translate-y-1/2 px-4 py-2 rounded-md font-medium text-sm ${
+              className={`absolute end-3 top-1/2 transform -translate-y-1/2 px-4 py-2 rounded-md font-medium text-sm ${
                 isLoading || !question.trim()
                   ? 'bg-[var(--button-disabled-bg)] text-[var(--button-disabled-text)] cursor-not-allowed'
                   : 'bg-[var(--accent-primary)] text-white hover:bg-[var(--accent-primary)]/90 shadow-sm'
@@ -1362,13 +1362,13 @@ const Ask: React.FC<AskProps> = ({
                     <>
                       {/* Click-away backdrop */}
                       <div className="fixed inset-0 z-10" onClick={() => setModeMenuOpen(false)} />
-                      <div className="absolute bottom-full left-0 mb-2 w-64 z-20 rounded-lg border border-[var(--border-color)]/40 bg-[var(--background)] shadow-xl overflow-hidden">
+                      <div className="absolute bottom-full start-0 mb-2 w-64 z-20 rounded-lg border border-[var(--border-color)]/40 bg-[var(--background)] shadow-xl overflow-hidden">
                         {MODES.map((m) => (
                           <button
                             key={m.id}
                             type="button"
                             onClick={() => selectMode(m.id)}
-                            className="w-full flex items-start gap-2.5 px-3 py-2 text-left hover:bg-[var(--accent-primary)]/10 transition-colors"
+                            className="w-full flex items-start gap-2.5 px-3 py-2 text-start hover:bg-[var(--accent-primary)]/10 transition-colors"
                           >
                             <span className="mt-0.5 text-[var(--foreground)]/70">{m.icon}</span>
                             <span className="flex-1 min-w-0">
