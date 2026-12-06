@@ -96,7 +96,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
           "vi": "Vietnamese (Tiếng Việt)",
           "pt-br": "Brazilian Portuguese (Português Brasileiro)",
           "fr": "Français (French)",
-          "ru": "Русский (Russian)"
+          "ru": "Русский (Russian)",
+          "ar": "العربية (Arabic)"
         };
         setSupportedLanguages(defaultSupportedLanguages);
         setDefaultLanguage("en");

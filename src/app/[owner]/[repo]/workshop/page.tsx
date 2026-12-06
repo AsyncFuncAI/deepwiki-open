@@ -306,6 +306,7 @@ Make the workshop content in ${language === 'en' ? 'English' :
   language === "pt-br" ? "Brazilian Portuguese (Português Brasileiro)" :
   language === "fr" ? "Français (French)" :
   language === "ru" ? "Русский (Russian)" :
+  language === "ar" ? "العربية (Arabic)" :
   'English'} language.`
         }]
       };
