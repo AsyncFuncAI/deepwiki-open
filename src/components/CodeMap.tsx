@@ -82,17 +82,17 @@ const CodeMap: React.FC<CodeMapProps> = ({ data, phaseStatus, error, onCitationC
             📖 Codemap — {detail.header} in progress...
           </span>
         </div>
-        <div className="mt-2 text-xs text-gray-500 dark:text-gray-400 pl-5">
+        <div className="mt-2 text-xs text-gray-500 dark:text-gray-400 ps-5">
           <div className="flex flex-col space-y-1">
             {detail.items.map((item, i) => (
               <div key={i} className="flex items-center">
-                <div className={`w-2 h-2 ${item.color} rounded-full mr-2`}></div>
+                <div className={`w-2 h-2 ${item.color} rounded-full me-2`}></div>
                 <span>{item.text}</span>
               </div>
             ))}
           </div>
         </div>
-        {error && <div className="mt-2 text-xs text-red-500 pl-5">{error}</div>}
+        {error && <div className="mt-2 text-xs text-red-500 ps-5">{error}</div>}
       </div>
     );
   }
@@ -113,7 +113,7 @@ const CodeMap: React.FC<CodeMapProps> = ({ data, phaseStatus, error, onCitationC
       {data.sections.map((section) => (
         <div key={section.id} className="space-y-2 border-t border-[var(--border-color)]/20 pt-3">
           <h3 className="text-sm font-semibold text-[var(--foreground)]">
-            <span className="text-[var(--accent-primary)] mr-1.5">{section.id}</span>
+            <span className="text-[var(--accent-primary)] me-1.5">{section.id}</span>
             {section.title}
           </h3>
           {section.guide && (
