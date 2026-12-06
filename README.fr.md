@@ -3,7 +3,7 @@
 
 ![Bannière DeepWiki](screenshots/Deepwiki.png)
 
-**DeepWiki** est ma propre tentative d’implémentation de DeepWiki, un outil qui crée automatiquement des wikis magnifiques et interactifs pour n’importe quel dépôt GitHub, GitLab ou Bitbucket ! Il suffit d’entrer un nom de dépôt, et DeepWiki :
+**DeepWiki** est ma propre tentative d’implémentation de DeepWiki, un outil qui crée automatiquement des wikis magnifiques et interactifs pour n’importe quel dépôt GitHub, GitLab, Bitbucket ou Gitee ! Il suffit d’entrer un nom de dépôt, et DeepWiki :
 
 1. Analyse la structure du code  
 2. Génère une documentation complète  
@@ -20,7 +20,7 @@
 
 ## ✨ Fonctionnalités
 
-- **Documentation instantanée** : Transforme un dépôt GitHub, GitLab ou Bitbucket en wiki en quelques secondes
+- **Documentation instantanée** : Transforme un dépôt GitHub, GitLab, Bitbucket ou Gitee en wiki en quelques secondes
 - **Support des dépôts privés** : Accès sécurisé avec jetons d’accès personnels
 - **Analyse intelligente** : Compréhension de la structure et des relations du code via l’IA
 - **Diagrammes élégants** : Diagrammes Mermaid automatiques pour visualiser l’architecture et les flux de données
@@ -106,7 +106,7 @@ yarn dev
 #### Étape 4 : Utiliser DeepWiki!
 
 1. Ouvrir [http://localhost:3000](http://localhost:3000) dans votre navigateur
-2. Entrer l'adresse d'un dépôt GitHub, GitLab ou Bitbucket (comme `https://github.com/openai/codex`, `https://github.com/microsoft/autogen`, `https://gitlab.com/gitlab-org/gitlab`, or `https://bitbucket.org/redradish/atlassian_app_versions`)
+2. Entrer l'adresse d'un dépôt GitHub, GitLab, Bitbucket ou Gitee (comme `https://github.com/openai/codex`, `https://github.com/microsoft/autogen`, `https://gitlab.com/gitlab-org/gitlab`, `https://bitbucket.org/redradish/atlassian_app_versions` ou `https://gitee.com/owner/repo`)
 3. Pour les dépôts privés, cliquez sur "+ Ajouter un jeton d'accès" et entrez votre jeton d’accès personnel GitHub ou GitLab.
 4. Cliquez sur "Générer le Wiki" et regardez la magie opérer !
 
@@ -114,7 +114,7 @@ yarn dev
 
 DeepWiki utilise l'IA pour :
 
-1. Cloner et analyser le dépôt GitHub, GitLab ou Bitbucket (y compris les dépôts privés avec authentification par jeton d'accès)
+1. Cloner et analyser le dépôt GitHub, GitLab, Bitbucket ou Gitee (y compris les dépôts privés avec authentification par jeton d'accès)
 2. Créer des embeddings du code pour une récupération intelligente
 3. Générer de la documentation avec une IA sensible au contexte (en utilisant les modèles Google Gemini, OpenAI, OpenRouter, Azure OpenAI ou Ollama local)
 4. Créer des diagrammes visuels pour expliquer les relations du code
@@ -124,7 +124,7 @@ DeepWiki utilise l'IA pour :
 
 ```mermaid
 graph TD
-    A[Utilisateur entre un dépôt GitHub/GitLab/Bitbucket] --> AA{Dépôt privé?}
+    A[Utilisateur entre un dépôt GitHub/GitLab/Bitbucket/Gitee] --> AA{Dépôt privé?}
     AA -->|Oui| AB[Ajouter un jeton d'accès]
     AA -->|Non| B[Cloner le dépôt]
     AB --> B
@@ -540,7 +540,7 @@ Pour utiliser DeepResearch, activez simplement le commutateur "Deep Research" da
 ### Problèmes de génération
 
 - **"Erreur lors de la génération du wiki"** : pour les très grands référentiels, essayez d'abord un référentiel plus petit.
-- **"Format de référentiel non valide"** : assurez-vous que vous utilisez un format d'URL GitHub, GitLab ou Bitbucket valide.
+- **"Format de référentiel non valide"** : assurez-vous que vous utilisez un format d'URL GitHub, GitLab, Bitbucket ou Gitee valide.
 - **"Impossible de récupérer la structure du référentiel"** : pour les référentiels privés, assurez-vous d'avoir saisi un jeton d'accès personnel valide avec les autorisations appropriées.
 - **"Erreur de rendu du diagramme"** : l'application essaiera automatiquement de corriger les diagrammes cassés.
 

@@ -2,7 +2,7 @@
 
 ![DeepWiki Banner](screenshots/Deepwiki.png)
 
-**Open DeepWiki** là 1 triển khai thay thế cho DeepWiki, tự động tạo ra các trang wiki cho bất kỳ Repository  nào trên GitHub, GitLab hoặc BitBucket! Chỉ cần nhập đường dẫn Repository, và DeepWiki sẽ:
+**Open DeepWiki** là 1 triển khai thay thế cho DeepWiki, tự động tạo ra các trang wiki cho bất kỳ Repository  nào trên GitHub, GitLab, Bitbucket hoặc Gitee! Chỉ cần nhập đường dẫn Repository, và DeepWiki sẽ:
 
 1. Phân tích cấu trúc mã nguồn
 2. Tạo tài liệu đầy đủ và chi tiết
@@ -19,7 +19,7 @@
 
 ## ✨ Tính năng
 
-- **Tạo Tài liệu tức thì**: Biến bất kỳ Repository GitHub, GitLab hoặc BitBucket nào thành wiki chỉ trong vài giây
+- **Tạo Tài liệu tức thì**: Biến bất kỳ Repository GitHub, GitLab, Bitbucket hoặc Gitee nào thành wiki chỉ trong vài giây
 - **Hỗ trợ Private Repository**: Truy cập Private Repository một cách an toàn với personal access tokens
 - **Phân tích thông minh**: Hiểu cấu trúc và mối quan hệ của source codes nhờ AI
 - **Tự động tạo Sơ đồ**: Tự động tạo sơ đồ Mermaid để trực quan hóa kiến trúc và luồng dữ liệu
@@ -91,7 +91,7 @@ yarn dev
 #### Bước 4: Dùng DeepWiki!
 
 1. Mở [http://localhost:3000](http://localhost:3000) trên trình duyệt
-2. Nhập đường dẫn GitHub, GitLab, hoặt Bitbucket repository (ví dụ như `https://github.com/openai/codex`, `https://github.com/microsoft/autogen`, `https://gitlab.com/gitlab-org/gitlab`, hay `https://bitbucket.org/redradish/atlassian_app_versions`)
+2. Nhập đường dẫn GitHub, GitLab, Bitbucket, hoặc Gitee repository (ví dụ như `https://github.com/openai/codex`, `https://github.com/microsoft/autogen`, `https://gitlab.com/gitlab-org/gitlab`, `https://bitbucket.org/redradish/atlassian_app_versions`, hay `https://gitee.com/owner/repo`)
 3. Cho private repositories, Nhấn "+ Add access tokens" và nhập your GitHub hoặt GitLab personal access token
 4. Click "Generate Wiki" và xem kết quả!
 
@@ -99,7 +99,7 @@ yarn dev
 
 DeepWiki dùng AI để:
 
-1. Clone và phân tích GitHub, GitLab, hoặc Bitbucket repository (bao gồm private repos với token authentication)
+1. Clone và phân tích GitHub, GitLab, Bitbucket, hoặc Gitee repository (bao gồm private repos với token authentication)
 2. Tạo embeddings cho code (Rag support)
 3. Tạo documentation với context-aware AI (dùng Google Gemini, OpenAI, OpenRouter, hay local Ollama models)
 4. Tạo diagrams để giải thích code relationships
@@ -109,7 +109,7 @@ DeepWiki dùng AI để:
 
 ```mermaid
 graph TD
-    A[User inputs GitHub/GitLab/Bitbucket repo] --> AA{Private repo?}
+    A[User inputs GitHub/GitLab/Bitbucket/Gitee repo] --> AA{Private repo?}
     AA -->|Yes| AB[Add access token]
     AA -->|No| B[Clone Repository]
     AB --> B
@@ -400,7 +400,7 @@ DeepResearch nâng tầm phân tích kho mã với quy trình nghiện cứu nhi
 
 ### Vấn đề khi tạo nội dung
 - **"Lỗi khi tạo wiki"**: Với các kho mã rất lớn, hãy thử trước với kho mã nhỏ hơn
-- **"Định dạng kho mã không hợp lệ"**: Đảm bảo bạn đang sử dụng định dạng URL hợp lệ cho GitHub, GitLab hoặc Bitbucket
+- **"Định dạng kho mã không hợp lệ"**: Đảm bảo bạn đang sử dụng định dạng URL hợp lệ cho GitHub, GitLab, Bitbucket hoặc Gitee
 - **"Không thể lấy cấu trúc kho mã"**: Với các kho mã riêng tư, hãy đảm bảo bạn đã nhập token truy cập cá nhân hợp lệ và có quyền truy cập phù hợp
 - **"Lỗi khi render sơ đồ"**: Ứng dụng sẽ tự động thử khắc phục các sơ đồ bị lỗi
 

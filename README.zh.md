@@ -2,7 +2,7 @@
 
 ![DeepWiki 横幅](screenshots/Deepwiki.png)
 
-**DeepWiki**可以为任何GitHub、GitLab或BitBucket代码仓库自动创建美观、交互式的Wiki！只需输入仓库名称，DeepWiki将：
+**DeepWiki**可以为任何GitHub、GitLab、Bitbucket或Gitee代码仓库自动创建美观、交互式的Wiki！只需输入仓库名称，DeepWiki将：
 
 1. 分析代码结构
 2. 生成全面的文档
@@ -19,7 +19,7 @@
 
 ## ✨ 特点
 
-- **即时文档**：几秒钟内将任何GitHub、GitLab或BitBucket仓库转换为Wiki
+- **即时文档**：几秒钟内将任何GitHub、GitLab、Bitbucket或Gitee仓库转换为Wiki
 - **私有仓库支持**：使用个人访问令牌安全访问私有仓库
 - **智能分析**：AI驱动的代码结构和关系理解
 - **精美图表**：自动生成Mermaid图表可视化架构和数据流
@@ -230,7 +230,7 @@ deepwiki/
 
 ### 生成问题
 - **"生成Wiki时出错"**：对于非常大的仓库，请先尝试较小的仓库
-- **"无效的仓库格式"**：确保您使用有效的GitHub、GitLab或Bitbucket URL格式
+- **"无效的仓库格式"**：确保您使用有效的GitHub、GitLab、Bitbucket或Gitee URL格式
 - **"无法获取仓库结构"**：对于私有仓库，确保您输入了具有适当权限的有效个人访问令牌
 - **"图表渲染错误"**：应用程序将自动尝试修复损坏的图表
 
