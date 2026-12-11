@@ -300,3 +300,25 @@ async def test_public_dict_hides_token():
     assert "token" not in d
     assert "SECRET" not in str(d)
     assert d["name"] == "o/r" and d["status"] == "pending"
+
+
+async def test_generate_page_keeps_closing_fence_of_trailing_code_block(monkeypatch):
+    async def fake_research_chat(request):
+        async def gen():
+            yield "# P1\n\n```mermaid\ngraph TD\n  A --> B\n```"
+
+        return gen()
+
+    monkeypatch.setattr(wt, "research_chat", fake_research_chat)
+
+    page = WikiPage(
+        id="page-1",
+        title="P1",
+        content="",
+        filePaths=[],
+        importance="high",
+        relatedPages=[],
+    )
+    out = await wt._generate_page(_req(), page)
+
+    assert out.content.endswith("```mermaid\ngraph TD\n  A --> B\n```")
