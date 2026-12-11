@@ -361,9 +361,11 @@ async def _determine_structure(task: WikiTask) -> WikiStructureModel:
 def _strip_markdown_fences(content: str) -> str:
     """Remove a leading ```markdown fence and a trailing ``` if the model wrapped
     the whole page in a code block (port of the frontend cleanup)."""
-    content = re.sub(r"^```markdown\s*", "", content, flags=re.IGNORECASE)
-    content = re.sub(r"```\s*$", "", content)
-    return content
+    stripped = re.sub(r"^```markdown\s*", "", content, flags=re.IGNORECASE)
+    if stripped == content:
+        # No wrapping fence: a trailing ``` closes the page's own last code block.
+        return content
+    return re.sub(r"```\s*$", "", stripped)
 
 
 async def _generate_page(task: WikiTask, page: WikiPage) -> WikiPage:
