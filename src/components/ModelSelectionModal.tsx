@@ -138,7 +138,7 @@ export default function ModelSelectionModal({
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto">
       <div className="flex min-h-screen items-center justify-center p-4 text-center bg-black/50">
-        <div className="relative transform overflow-hidden rounded-lg bg-[var(--card-bg)] text-left shadow-xl transition-all sm:my-8 sm:max-w-lg sm:w-full">
+        <div className="relative transform overflow-hidden rounded-lg bg-[var(--card-bg)] text-start shadow-xl transition-all sm:my-8 sm:max-w-lg sm:w-full">
           {/* Modal header with close button */}
           <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--border-color)]">
             <h3 className="text-lg font-medium text-[var(--accent-primary)]">
@@ -224,7 +224,7 @@ export default function ModelSelectionModal({
                       placeholder="Enter your authorization code"
                   />
                   <div className="flex items-center mt-2 text-xs text-[var(--muted)]">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1 text-[var(--muted)]"
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 me-1 text-[var(--muted)]"
                          fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
                             d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />

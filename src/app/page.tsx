@@ -396,10 +396,10 @@ export default function Home() {
         <div
           className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 bg-[var(--card-bg)] rounded-lg shadow-custom border border-[var(--border-color)] p-4">
           <div className="flex items-center">
-            <div className="bg-[var(--accent-primary)] p-2 rounded-lg mr-3">
+            <div className="bg-[var(--accent-primary)] p-2 rounded-lg me-3">
               <FaWikipediaW className="text-2xl text-white" />
             </div>
-            <div className="mr-6">
+            <div className="me-6">
               <h1 className="text-xl md:text-2xl font-bold text-[var(--accent-primary)]">{t('common.appName')}</h1>
               <div className="flex flex-wrap items-baseline gap-x-2 md:gap-x-3 mt-0.5">
                 <p className="text-xs text-[var(--muted)] whitespace-nowrap">{t('common.tagline')}</p>
@@ -422,7 +422,7 @@ export default function Home() {
                   value={repositoryInput}
                   onChange={handleRepositoryInputChange}
                   placeholder={t('form.repoPlaceholder') || "owner/repo, GitHub/GitLab/BitBucket URL, or local folder path"}
-                  className="input-japanese block w-full pl-10 pr-3 py-2.5 border-[var(--border-color)] rounded-lg bg-transparent text-[var(--foreground)] focus:outline-none focus:border-[var(--accent-primary)]"
+                  className="input-japanese block w-full ps-10 pe-3 py-2.5 border-[var(--border-color)] rounded-lg bg-transparent text-[var(--foreground)] focus:outline-none focus:border-[var(--accent-primary)]"
                 />
                 {error && (
                   <div className="text-[var(--highlight)] text-xs mt-1">
@@ -495,7 +495,7 @@ export default function Home() {
                     <div className="absolute -inset-1 bg-[var(--accent-primary)]/20 rounded-full blur-md"></div>
                     <FaWikipediaW className="text-5xl text-[var(--accent-primary)] relative z-10" />
                   </div>
-                  <div className="text-center sm:text-left">
+                  <div className="text-center sm:text-start">
                     <h2 className="text-2xl font-bold text-[var(--foreground)] font-serif mb-1">{t('projects.existingProjects')}</h2>
                     <p className="text-[var(--accent-primary)] text-sm max-w-md">{t('projects.browseExisting')}</p>
                   </div>
@@ -519,7 +519,7 @@ export default function Home() {
                     <div className="absolute -inset-1 bg-[var(--accent-primary)]/20 rounded-full blur-md"></div>
                     <FaWikipediaW className="text-5xl text-[var(--accent-primary)] relative z-10" />
                   </div>
-                  <div className="text-center sm:text-left">
+                  <div className="text-center sm:text-start">
                     <h2 className="text-2xl font-bold text-[var(--foreground)] font-serif mb-1">{t('home.welcome')}</h2>
                     <p className="text-[var(--accent-primary)] text-sm max-w-md">{t('home.welcomeTagline')}</p>
                   </div>
@@ -534,7 +534,7 @@ export default function Home() {
           <div
             className="w-full max-w-2xl mb-10 bg-[var(--accent-primary)]/5 border border-[var(--accent-primary)]/20 rounded-lg p-5">
             <h3 className="text-sm font-semibold text-[var(--accent-primary)] mb-3 flex items-center">
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24"
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 me-2" fill="none" viewBox="0 0 24 24"
                 stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
                   d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />

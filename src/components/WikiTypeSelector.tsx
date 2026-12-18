@@ -31,8 +31,8 @@ const WikiTypeSelector: React.FC<WikiTypeSelectorProps> = ({
           }`}
         >
           <div className="flex items-center">
-            <FaBookOpen className="mr-2" />
-            <div className="text-left">
+            <FaBookOpen className="me-2" />
+            <div className="text-start">
               <div className="font-medium">{t.form?.comprehensive || 'Comprehensive'}</div>
               <div className="text-xs opacity-80">
                 {t.form?.comprehensiveDescription || 'Detailed wiki with structured sections and more pages'}
@@ -40,7 +40,7 @@ const WikiTypeSelector: React.FC<WikiTypeSelectorProps> = ({
             </div>
           </div>
           {isComprehensiveView && (
-            <div className="ml-2 h-4 w-4 rounded-full bg-[var(--accent-primary)]/20 flex items-center justify-center">
+            <div className="ms-2 h-4 w-4 rounded-full bg-[var(--accent-primary)]/20 flex items-center justify-center">
               <div className="h-2 w-2 rounded-full bg-[var(--accent-primary)]"></div>
             </div>
           )}
@@ -56,8 +56,8 @@ const WikiTypeSelector: React.FC<WikiTypeSelectorProps> = ({
           }`}
         >
           <div className="flex items-center">
-            <FaList className="mr-2" />
-            <div className="text-left">
+            <FaList className="me-2" />
+            <div className="text-start">
               <div className="font-medium">{t.form?.concise || 'Concise'}</div>
               <div className="text-xs opacity-80">
                 {t.form?.conciseDescription || 'Simplified wiki with fewer pages and essential information'}
@@ -65,7 +65,7 @@ const WikiTypeSelector: React.FC<WikiTypeSelectorProps> = ({
             </div>
           </div>
           {!isComprehensiveView && (
-            <div className="ml-2 h-4 w-4 rounded-full bg-[var(--accent-primary)]/20 flex items-center justify-center">
+            <div className="ms-2 h-4 w-4 rounded-full bg-[var(--accent-primary)]/20 flex items-center justify-center">
               <div className="h-2 w-2 rounded-full bg-[var(--accent-primary)]"></div>
             </div>
           )}

@@ -353,11 +353,11 @@ next.config.js
                   className="sr-only"
                 />
                 <div className={`w-10 h-5 rounded-full transition-colors ${isCustomModel ? 'bg-[var(--accent-primary)]' : 'bg-gray-300 dark:bg-gray-600'}`}></div>
-                <div className={`absolute left-0.5 top-0.5 w-4 h-4 rounded-full bg-white transition-transform transform ${isCustomModel ? 'translate-x-5' : ''}`}></div>
+                <div className={`absolute start-0.5 top-0.5 w-4 h-4 rounded-full bg-white transition-transform transform ${isCustomModel ? 'translate-x-5' : ''}`}></div>
               </div>
               <label
                 htmlFor="use-custom-model"
-                className="ml-2 text-sm font-medium text-[var(--muted)] cursor-pointer"
+                className="ms-2 text-sm font-medium text-[var(--muted)] cursor-pointer"
                 onClick={(e) => {
                   e.preventDefault();
                   const newValue = !isCustomModel;
@@ -380,7 +380,7 @@ next.config.js
               onClick={() => setIsFilterSectionOpen(!isFilterSectionOpen)}
               className="flex items-center text-sm text-[var(--accent-primary)] hover:text-[var(--accent-primary)]/80 transition-colors"
             >
-              <span className="mr-1.5 text-xs">{isFilterSectionOpen ? '▼' : '►'}</span>
+              <span className="me-1.5 text-xs">{isFilterSectionOpen ? '▼' : '►'}</span>
               {t.form?.advancedOptions || 'Advanced Options'}
             </button>
 

@@ -907,7 +907,7 @@ export default function RepoWikiPage() {
                     <ul className="text-[var(--foreground)] space-y-1">
                       {processingPageIds.slice(0, 3).map(pageId => {
                         const page = wikiStructure.pages.find(p => p.id === pageId);
-                        return page ? <li key={pageId} className="truncate border-l-2 border-[var(--accent-primary)]/30 pl-2">{page.title}</li> : null;
+                        return page ? <li key={pageId} className="truncate border-l-2 border-[var(--accent-primary)]/30 ps-2">{page.title}</li> : null;
                       })}
                       {processingPageIds.length > 3 && (
                         <li className="text-[var(--muted)]">
@@ -927,7 +927,7 @@ export default function RepoWikiPage() {
         ) : error ? (
           <div className="bg-[var(--highlight)]/5 border border-[var(--highlight)]/30 rounded-lg p-5 mb-4 shadow-sm">
             <div className="flex items-center text-[var(--highlight)] mb-3">
-              <FaExclamationTriangle className="mr-2" />
+              <FaExclamationTriangle className="me-2" />
               <span className="font-bold font-serif">{messages.repoPage?.errorTitle || messages.common?.error || 'Error'}</span>
             </div>
             <p className="text-[var(--foreground)] text-sm mb-3">{error}</p>
@@ -959,17 +959,17 @@ export default function RepoWikiPage() {
               <div className="text-xs text-[var(--muted)] mb-5 flex items-center">
                 {effectiveRepoInfo.type === 'local' ? (
                   <div className="flex items-center">
-                    <FaFolder className="mr-2" />
+                    <FaFolder className="me-2" />
                     <span className="break-all">{effectiveRepoInfo.localPath}</span>
                   </div>
                 ) : (
                   <>
                     {effectiveRepoInfo.type === 'github' ? (
-                      <FaGithub className="mr-2" />
+                      <FaGithub className="me-2" />
                     ) : effectiveRepoInfo.type === 'gitlab' ? (
-                      <FaGitlab className="mr-2" />
+                      <FaGitlab className="me-2" />
                     ) : (
-                      <FaBitbucket className="mr-2" />
+                      <FaBitbucket className="me-2" />
                     )}
                     <a
                       href={effectiveRepoInfo.repoUrl ?? ''}
@@ -985,7 +985,7 @@ export default function RepoWikiPage() {
 
               {/* Wiki Type Indicator */}
               <div className="mb-3 flex items-center text-xs text-[var(--muted)]">
-                <span className="mr-2">Wiki Type:</span>
+                <span className="me-2">Wiki Type:</span>
                 <span className={`px-2 py-0.5 rounded-full ${isComprehensiveView
                   ? 'bg-[var(--accent-primary)]/10 text-[var(--accent-primary)] border border-[var(--accent-primary)]/30'
                   : 'bg-[var(--background)] text-[var(--foreground)] border border-[var(--border-color)]'}`}>
@@ -1002,7 +1002,7 @@ export default function RepoWikiPage() {
                   disabled={isLoading}
                   className="flex items-center w-full text-xs px-3 py-2 bg-[var(--background)] text-[var(--foreground)] rounded-md hover:bg-[var(--background)]/80 disabled:opacity-50 disabled:cursor-not-allowed border border-[var(--border-color)] transition-colors hover:cursor-pointer"
                 >
-                  <FaSync className={`mr-2 ${isLoading ? 'animate-spin' : ''}`} />
+                  <FaSync className={`me-2 ${isLoading ? 'animate-spin' : ''}`} />
                   {messages.repoPage?.refreshWiki || 'Refresh Wiki'}
                 </button>
               </div>
@@ -1019,7 +1019,7 @@ export default function RepoWikiPage() {
                       disabled={isExporting}
                       className="btn-japanese flex items-center text-xs px-3 py-2 rounded-md disabled:opacity-50 disabled:cursor-not-allowed"
                     >
-                      <FaDownload className="mr-2" />
+                      <FaDownload className="me-2" />
                       {messages.repoPage?.exportAsMarkdown || 'Export as Markdown'}
                     </button>
                     <button
@@ -1027,7 +1027,7 @@ export default function RepoWikiPage() {
                       disabled={isExporting}
                       className="flex items-center text-xs px-3 py-2 bg-[var(--background)] text-[var(--foreground)] rounded-md hover:bg-[var(--background)]/80 disabled:opacity-50 disabled:cursor-not-allowed border border-[var(--border-color)] transition-colors"
                     >
-                      <FaFileExport className="mr-2" />
+                      <FaFileExport className="me-2" />
                       {messages.repoPage?.exportAsJson || 'Export as JSON'}
                     </button>
                   </div>
@@ -1117,7 +1117,7 @@ export default function RepoWikiPage() {
       {!isLoading && wikiStructure && (
         <button
           onClick={() => { setIsAskModalOpen(true); setCodeViewerOpen(false); }}
-          className="fixed bottom-6 right-6 w-14 h-14 rounded-full bg-[var(--accent-primary)] text-white shadow-lg flex items-center justify-center hover:bg-[var(--accent-primary)]/90 transition-all z-50"
+          className="fixed bottom-6 end-6 w-14 h-14 rounded-full bg-[var(--accent-primary)] text-white shadow-lg flex items-center justify-center hover:bg-[var(--accent-primary)]/90 transition-all z-50"
           aria-label={messages.ask?.title || 'Ask about this repository'}
         >
           <FaComments className="text-xl" />
@@ -1128,7 +1128,7 @@ export default function RepoWikiPage() {
       <div className={`fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 transition-opacity duration-300 ${isAskModalOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
         <div className="bg-[var(--card-bg)] rounded-lg shadow-xl w-full max-w-7xl h-[90vh] flex flex-col relative overflow-hidden">
           {/* Close the whole panel */}
-          <div className="flex items-center justify-end p-3 absolute top-0 right-0 z-30">
+          <div className="flex items-center justify-end p-3 absolute top-0 end-0 z-30">
             <button
               onClick={() => {
                 // Just close the modal without clearing the conversation
