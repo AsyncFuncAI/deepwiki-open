@@ -55,3 +55,35 @@ def test_create_returns_correct_subclass(monkeypatch, provider, expected):
 def test_create_unknown_provider_raises():
     with pytest.raises(RuntimeError, match="not registered"):
         ChatStreamer.create(provider="nope", model=None, model_config={})
+
+
+@pytest.mark.asyncio
+async def test_google_stream_skips_chunk_without_parts():
+    from google.generativeai import protos
+    from google.generativeai.types.generation_types import GenerateContentResponse
+
+    def chunk(text, finish_reason):
+        parts = [protos.Part(text=text)] if text else []
+        return GenerateContentResponse.from_response(
+            protos.GenerateContentResponse(
+                candidates=[
+                    protos.Candidate(
+                        content=protos.Content(parts=parts, role="model"),
+                        finish_reason=finish_reason,
+                    )
+                ]
+            )
+        )
+
+    class FakeModel:
+        async def generate_content_async(self, prompt, stream):
+            async def gen():
+                yield chunk("Hello", protos.Candidate.FinishReason.FINISH_REASON_UNSPECIFIED)
+                yield chunk(None, protos.Candidate.FinishReason.MAX_TOKENS)
+
+            return gen()
+
+    streamer = GoogleGenerativeChatStreamer.__new__(GoogleGenerativeChatStreamer)
+    streamer.client = FakeModel()
+
+    assert [t async for t in streamer.respond_stream("hi")] == ["Hello"]

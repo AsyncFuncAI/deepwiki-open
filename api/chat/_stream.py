@@ -322,8 +322,11 @@ class GoogleGenerativeChatStreamer(ChatStreamer):
     async def respond_stream(self, prompt: str) -> AsyncIterator[str]:
         response = await self.client.generate_content_async(prompt, stream=True)
         async for chunk in response:
-            if hasattr(chunk, "text"):
-                yield chunk.text
+            # chunk.text raises ValueError for a chunk with no parts (e.g. the
+            # final MAX_TOKENS chunk); chunk.parts still raises for a blocked prompt.
+            for part in chunk.parts:
+                if part.text:
+                    yield part.text
 
 
 class AnthropicChatStreamer(ChatStreamer):
