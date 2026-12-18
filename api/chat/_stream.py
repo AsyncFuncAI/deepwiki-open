@@ -173,7 +173,7 @@ class _OpenAICompatStreamer(ChatStreamer):
                 yield chunk.choices[0].delta.content
 
 
-class OpenAIChatStreamer(_OpenAICompatStreamer):
+class OpenAIChatStreamer(ChatStreamer):
     provider = "openai"
     error_hint = (
         "Please check that you have set the OPENAI_API_KEY "
@@ -184,12 +184,27 @@ class OpenAIChatStreamer(_OpenAICompatStreamer):
         if not OPENAI_API_KEY:
             logger.warning("OPENAI_API_KEY not configured, but continuing with request")
 
-        super().__init__(model=model, model_config=model_config)
+        self.model_kwargs = {"model": model, "stream": True}
+        for name in ("temperature", "top_p"):
+            if name in model_config:
+                self.model_kwargs[name] = model_config[name]
 
-    def _build_client(self):
-        from api.clients import OpenAIClient
+    async def respond_stream(self, prompt: str) -> AsyncIterator[str]:
+        from openai import AsyncOpenAI
 
-        return OpenAIClient()
+        # AdalFlow's OpenAI client now yields Responses API events, not
+        # ChatCompletionChunk objects. Use the SDK's matching stream directly.
+        async with AsyncOpenAI() as client:
+            response = await client.chat.completions.create(
+                messages=[{"role": "user", "content": prompt}],
+                **self.model_kwargs,
+            )
+            async with response:
+                async for chunk in response:
+                    if chunk.choices:
+                        content = chunk.choices[0].delta.content
+                        if content is not None:
+                            yield content
 
 
 class AzureChatStreamer(_OpenAICompatStreamer):
