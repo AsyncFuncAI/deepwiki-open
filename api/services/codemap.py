@@ -21,8 +21,8 @@ from api.config import get_model_config
 from api.logger import get_logger
 from api.prompts import CODEMAP_ENRICH_PROMPT, CODEMAP_SKELETON_PROMPT
 from api.rag import RAG
-from api.schemas import CodeMap, CodeMapRequest
 from api.repository import Repo
+from api.schemas import CodeMap, CodeMapRequest
 
 logger = get_logger(__name__)
 
@@ -171,11 +171,13 @@ def read_repo_file(repo_url: str, repo_type: str | None, file_path: str) -> str:
     return _read_source(target)
 
 
-def _locate_snippet(text: str, snippet: str) -> tuple[int, int] | None:
+def _locate_snippet(
+    text: str, snippet: str, start_hint: int | None = None
+) -> tuple[int, int] | None:
     """Find the 1-based line range of ``snippet`` inside ``text``.
 
-    LLM-provided line numbers are unreliable, but the snippet is copied verbatim,
-    so the true location is recovered by searching the real file.
+    Use the model's start line to disambiguate repeated snippets only when the
+    entire excerpt matches there. Otherwise use the first match in the file.
     """
     snippet = snippet.strip("\n")
     if not snippet:
@@ -183,7 +185,16 @@ def _locate_snippet(text: str, snippet: str) -> tuple[int, int] | None:
     pos = text.find(snippet)
     if pos != -1:
         start = text.count("\n", 0, pos) + 1
-        return start, start + snippet.count("\n")
+        span = snippet.count("\n")
+        if (
+            start_hint is not None
+            and start_hint > start
+            and text.find(snippet, pos + 1) != -1
+        ):
+            lines = text.split("\n")
+            if snippet in "\n".join(lines[start_hint - 1 : start_hint + span]):
+                start = start_hint
+        return start, start + span
     # Fallback: anchor on the first non-blank line of the snippet.
     first = next((ln.strip() for ln in snippet.splitlines() if ln.strip()), "")
     if first:
@@ -212,7 +223,7 @@ def _ground_citations(codemap: CodeMap, repo_dir: str) -> None:
             text = file_cache[cit.file_path]
             if not text:
                 continue
-            loc = _locate_snippet(text, cit.snippet)
+            loc = _locate_snippet(text, cit.snippet, cit.start_line)
             if loc:
                 cit.start_line, cit.end_line = loc
 
@@ -277,8 +288,7 @@ async def generate_codemap(request: CodeMapRequest) -> AsyncIterator[str]:
     # ---- Phase 2: diagrams and guides ---------------------------------------------
     yield _phase("diagrams", "start")
     enrich_query = (
-        f"{request.question}\n\n<SKELETON>\n"
-        f"{skeleton.model_dump_json()}\n</SKELETON>"
+        f"{request.question}\n\n<SKELETON>\n{skeleton.model_dump_json()}\n</SKELETON>"
     )
     enrich_prompt = prompt_builder(
         system_prompt=CODEMAP_ENRICH_PROMPT.format(**prompt_fmt),
