@@ -196,3 +196,12 @@ All data is stored locally on your machine:
 - Generated wiki cache: `~/.adalflow/wikicache/`
 
 No cloud storage is used - everything runs on your computer!
+
+### Repository access for CodeMap and local file trees
+
+CodeMap requires an HTTP(S) repository URL and a supported remote provider.
+The public local structure endpoint is disabled by default. To expose specific
+trees, set `DEEPWIKI_PUBLIC_LOCAL_REPOS` to exact canonical absolute directory
+paths separated by the OS path separator (`:` on Linux). Anyone who can reach
+the endpoint can read the listed trees and README content. Only use trusted,
+read-only public directories. Leave this unset for private repositories.

@@ -12,8 +12,9 @@ can render the three-phase progress (analyzing -> initial codemap -> diagrams/gu
 
 import asyncio
 import json
-import os
 import re
+from pathlib import Path
+from urllib.parse import urlsplit
 from collections.abc import AsyncIterator, Callable
 
 from api.chat import ChatStreamer, prompt_builder
@@ -160,15 +161,46 @@ def _read_source(path: str) -> str:
             return f.read()
 
 
-def read_repo_file(repo_url: str, repo_type: str | None, file_path: str) -> str:
-    """Read a file from the cloned/local repository, guarding against traversal."""
-    repo_dir = os.path.realpath(Repo(repo_url=repo_url, repo_type=repo_type).save_path)
-    target = os.path.realpath(os.path.join(repo_dir, file_path))
-    if os.path.commonpath([repo_dir, target]) != repo_dir:
-        raise ValueError("Resolved path escapes the repository directory")
-    if not os.path.isfile(target):
+def codemap_root(repo_url: str, repo_type: str | None) -> Path:
+    """Only serve remote repositories in direct children of the clone cache."""
+    url = urlsplit(repo_url)
+    parts = url.path.rstrip("/").split("/")[1:]
+    if (
+        repo_type not in {"github", "gitlab", "bitbucket"}
+        or url.scheme not in {"https", "http"}
+        or not url.hostname
+        or url.username is not None
+        or url.query or url.fragment
+        or len(parts) < 2
+        or any(part in {"", ".", ".."} for part in parts)
+        or not parts[-1].removesuffix(".git")
+        or any(c.isspace() or c == "\\" for c in repo_url)
+    ):
+        raise ValueError("CodeMap requires a remote repository URL")
+    repo = Repo(repo_url=repo_url, repo_type=repo_type)
+    root = Path(repo.root_path).resolve()
+    directory = Path(repo.save_path)
+    if repo.is_local or directory.is_symlink() or directory.resolve().parent != root:
+        raise ValueError("Invalid CodeMap repository")
+    return directory.resolve()
+
+
+def _source_path(root: Path, file_path: str) -> Path:
+    relative = Path(file_path)
+    if relative.is_absolute() or ".." in relative.parts:
+        raise ValueError("Invalid source path")
+    target = (root / relative).resolve()
+    if not target.is_relative_to(root) or ".git" in target.relative_to(root).parts:
+        raise ValueError("Invalid source path")
+    if not target.is_file():
         raise FileNotFoundError(file_path)
-    return _read_source(target)
+    return target
+
+
+def read_repo_file(repo_url: str, repo_type: str | None, file_path: str) -> str:
+    """Read a source file inside a remote CodeMap clone."""
+    root = codemap_root(repo_url, repo_type)
+    return _read_source(str(_source_path(root, file_path)))
 
 
 def _locate_snippet(text: str, snippet: str) -> tuple[int, int] | None:
@@ -204,10 +236,10 @@ def _ground_citations(codemap: CodeMap, repo_dir: str) -> None:
             if not cit or not cit.snippet or not cit.file_path:
                 continue
             if cit.file_path not in file_cache:
-                path = os.path.join(repo_dir, cit.file_path)
                 try:
+                    path = str(_source_path(Path(repo_dir).resolve(), cit.file_path))
                     file_cache[cit.file_path] = _read_source(path)
-                except OSError:
+                except (OSError, ValueError, RuntimeError):
                     file_cache[cit.file_path] = None
             text = file_cache[cit.file_path]
             if not text:
@@ -222,6 +254,7 @@ async def generate_codemap(request: CodeMapRequest) -> AsyncIterator[str]:
     repo_url = request.repo_url
     repo_name = repo_url.rstrip("/").split("/")[-1] if "/" in repo_url else repo_url
     repo_type = request.type
+    root = codemap_root(repo_url, repo_type)
 
     prompt_fmt = {
         "repo_type": repo_type,
@@ -300,8 +333,8 @@ async def generate_codemap(request: CodeMapRequest) -> AsyncIterator[str]:
     # Ground citation line numbers against the real source (LLM line numbers are
     # guesses; the verbatim snippet is authoritative).
     repo_dir = (getattr(rag.db_manager, "repo_paths", None) or {}).get("save_repo_dir")
-    if repo_dir:
-        _ground_citations(final, repo_dir)
+    if repo_dir and Path(repo_dir).resolve() == root:
+        _ground_citations(final, str(root))
 
     yield _event(type="codemap", data=final.model_dump())
     yield _event(type="done")

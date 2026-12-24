@@ -4,7 +4,7 @@ from fastapi.websockets import WebSocketState
 
 from api.logger import get_logger
 from api.schemas import CodeMapRequest
-from api.services.codemap import generate_codemap, read_repo_file
+from api.services.codemap import codemap_root, generate_codemap, read_repo_file
 
 logger = get_logger(__name__)
 
@@ -40,6 +40,10 @@ async def handle_websocket_codemap(websocket: WebSocket):
 async def codemap_stream(request: CodeMapRequest):
     """HTTP fallback: stream codemap generation events as NDJSON."""
     try:
+        codemap_root(request.repo_url, request.type)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail="Invalid CodeMap repository") from exc
+    try:
         return StreamingResponse(
             generate_codemap(request),
             media_type="application/x-ndjson",
@@ -51,11 +55,11 @@ async def codemap_stream(request: CodeMapRequest):
 
 @router.get("/codemap/file")
 async def codemap_file(
-    repo_url: str = Query(..., description="Repository URL or local path"),
+    repo_url: str = Query(..., description="Remote repository URL"),
     file_path: str = Query(..., description="Repository-relative file path"),
     type: str = Query("github", description="Repository type"),
 ):
-    """Return the full content of a file from the cloned/local repository."""
+    """Return the full content of a file from the cloned repository."""
     try:
         content = read_repo_file(repo_url, type, file_path)
         return {"file_path": file_path, "content": content}
