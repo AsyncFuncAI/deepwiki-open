@@ -39,12 +39,15 @@ class LiteLLMClient(OpenAIClient):
         )
         if not resolved_base_url.endswith("/v1"):
             resolved_base_url = f"{resolved_base_url.rstrip('/')}/v1"
+        # adalflow >= 1.1 removed `chat_completion_parser` and
+        # `env_base_url_name` from OpenAIClient.__init__ (parsers replaced by
+        # Response-API parsers; the base url is resolved above). Keep
+        # accepting the parameters for backward compatibility but stop
+        # forwarding them. See #635.
         super().__init__(
             api_key=api_key,
-            chat_completion_parser=chat_completion_parser,
             input_type=input_type,
             base_url=resolved_base_url,
-            env_base_url_name=env_base_url_name,
             env_api_key_name=env_api_key_name,
         )
 

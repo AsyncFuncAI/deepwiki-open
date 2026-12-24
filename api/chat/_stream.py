@@ -165,12 +165,20 @@ class _OpenAICompatStreamer(ChatStreamer):
         )
 
         async for chunk in response:
-            if (
-                chunk.choices
-                and chunk.choices[0].delta is not None
-                and chunk.choices[0].delta.content is not None
-            ):
-                yield chunk.choices[0].delta.content
+            # adalflow < 1.1 streams Chat Completions chunks; adalflow >= 1.1
+            # streams Responses API events (text deltas in `.delta`). Handle
+            # both so the openai/litellm/azure streamers keep working. #657
+            choices = getattr(chunk, "choices", None)
+            if choices:
+                if (
+                    choices[0].delta is not None
+                    and choices[0].delta.content is not None
+                ):
+                    yield choices[0].delta.content
+            else:
+                delta = getattr(chunk, "delta", None)
+                if isinstance(delta, str):
+                    yield delta
 
 
 class OpenAIChatStreamer(_OpenAICompatStreamer):
