@@ -27,7 +27,14 @@ class _StubClient:
                 choices=[SimpleNamespace(delta=SimpleNamespace(content="hello "))]
             )
             # Responses API text-delta event
-            yield SimpleNamespace(delta="world")
+            yield SimpleNamespace(type="response.output_text.delta", delta="world")
+            # reasoning deltas also carry a string .delta but are not answer text
+            yield SimpleNamespace(
+                type="response.reasoning_text.delta", delta="secret thoughts"
+            )
+            yield SimpleNamespace(
+                type="response.reasoning_summary_text.delta", delta="summary"
+            )
             # non-text Responses event (no .choices, no .delta)
             yield SimpleNamespace(type="response.created")
 
