@@ -96,7 +96,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
           "vi": "Vietnamese (Tiếng Việt)",
           "pt-br": "Brazilian Portuguese (Português Brasileiro)",
           "fr": "Français (French)",
-          "ru": "Русский (Russian)"
+          "ru": "Русский (Russian)",
+          "ar": "العربية (Arabic)"
         };
         setSupportedLanguages(defaultSupportedLanguages);
         setDefaultLanguage("en");
@@ -140,6 +141,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
           // Update HTML lang attribute (only in browser)
           if (typeof document !== 'undefined') {
             document.documentElement.lang = validLanguage;
+            document.documentElement.dir = validLanguage === 'ar' ? 'rtl' : 'ltr';
           }
         } catch (error) {
           console.error('Failed to load language:', error);
@@ -176,6 +178,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       // Update HTML lang attribute (only in browser)
       if (typeof document !== 'undefined') {
         document.documentElement.lang = validLanguage;
+        document.documentElement.dir = validLanguage === 'ar' ? 'rtl' : 'ltr';
       }
     } catch (error) {
       console.error('Failed to set language:', error);

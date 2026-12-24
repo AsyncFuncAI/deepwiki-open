@@ -52,6 +52,14 @@ body {
   font-family: var(--font-sans), sans-serif;
 }
 
+/* Arabic: use system Arabic fonts (no download), no letter-spacing (it breaks joining), looser line height */
+html:lang(ar) body,
+html:lang(ar) .font-serif {
+  font-family: "Geeza Pro", Tahoma, "Segoe UI", "Noto Sans Arabic", system-ui, sans-serif;
+  letter-spacing: 0;
+  line-height: 1.7;
+}
+
 /* Custom shadow styles - more subtle for Japanese aesthetic */
 .shadow-custom {
   box-shadow: 0 4px 8px -2px var(--shadow-color);

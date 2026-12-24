@@ -159,12 +159,12 @@ export default function ProcessedProjects({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t('searchPlaceholder')}
-            className="input-japanese block w-full pl-4 pr-12 py-2.5 border border-[var(--border-color)] rounded-lg bg-[var(--background)] text-[var(--foreground)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--accent-primary)] focus:ring-1 focus:ring-[var(--accent-primary)]"
+            className="input-japanese block w-full ps-4 pe-12 py-2.5 border border-[var(--border-color)] rounded-lg bg-[var(--background)] text-[var(--foreground)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--accent-primary)] focus:ring-1 focus:ring-[var(--accent-primary)]"
           />
           {searchQuery && (
             <button
               onClick={clearSearch}
-              className="absolute inset-y-0 right-0 flex items-center pr-3 text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
+              className="absolute inset-y-0 end-0 flex items-center pe-3 text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
             >
               <FaTimes className="h-4 w-4" />
             </button>
@@ -210,7 +210,7 @@ export default function ProcessedProjects({
                   <button
                     type="button"
                     onClick={() => handleDelete(project)}
-                    className="absolute top-2 right-2 text-[var(--muted)] hover:text-[var(--foreground)]"
+                    className="absolute top-2 end-2 text-[var(--muted)] hover:text-[var(--foreground)]"
                     title="Delete project"
                   >
                     <FaTimes className="h-4 w-4" />
@@ -246,7 +246,7 @@ export default function ProcessedProjects({
                 <button
                   type="button"
                   onClick={() => handleDelete(project)}
-                  className="absolute top-2 right-2 text-[var(--muted)] hover:text-[var(--foreground)]"
+                  className="absolute top-2 end-2 text-[var(--muted)] hover:text-[var(--foreground)]"
                   title="Delete project"
                 >
                   <FaTimes className="h-4 w-4" />
@@ -263,7 +263,7 @@ export default function ProcessedProjects({
                       {t('processedOn')} {new Date(project.submittedAt).toLocaleDateString()} • {project.repo_type} • {project.language}
                     </p>
                   </div>
-                  <div className="flex gap-2 ml-4">
+                  <div className="flex gap-2 ms-4">
                     <span className="px-2 py-1 text-xs bg-[var(--accent-primary)]/10 text-[var(--accent-primary)] rounded border border-[var(--accent-primary)]/20">
                       {project.repo_type}
                     </span>

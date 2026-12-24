@@ -106,7 +106,7 @@ export default function ConfigurationModal({
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto">
       <div className="flex min-h-screen items-center justify-center p-4 text-center bg-black/50">
-        <div className="relative transform overflow-hidden rounded-lg bg-[var(--card-bg)] text-left shadow-xl transition-all sm:my-8 sm:max-w-2xl sm:w-full">
+        <div className="relative transform overflow-hidden rounded-lg bg-[var(--card-bg)] text-start shadow-xl transition-all sm:my-8 sm:max-w-2xl sm:w-full">
           {/* Modal header with close button */}
           <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--border-color)]">
             <h3 className="text-lg font-medium text-[var(--accent-primary)]">
@@ -168,7 +168,7 @@ export default function ConfigurationModal({
                   }`}
                 >
                   <div className="flex items-center">
-                    <div className="text-left">
+                    <div className="text-start">
                       <div className="font-medium text-sm">{t.form?.comprehensive || 'Comprehensive'}</div>
                       <div className="text-xs opacity-80">
                         {t.form?.comprehensiveDescription || 'Detailed wiki with structured sections'}
@@ -176,7 +176,7 @@ export default function ConfigurationModal({
                     </div>
                   </div>
                   {isComprehensiveView && (
-                    <div className="ml-2 h-4 w-4 rounded-full bg-[var(--accent-primary)]/20 flex items-center justify-center">
+                    <div className="ms-2 h-4 w-4 rounded-full bg-[var(--accent-primary)]/20 flex items-center justify-center">
                       <div className="h-2 w-2 rounded-full bg-[var(--accent-primary)]"></div>
                     </div>
                   )}
@@ -192,7 +192,7 @@ export default function ConfigurationModal({
                   }`}
                 >
                   <div className="flex items-center">
-                    <div className="text-left">
+                    <div className="text-start">
                       <div className="font-medium text-sm">{t.form?.concise || 'Concise'}</div>
                       <div className="text-xs opacity-80">
                         {t.form?.conciseDescription || 'Simplified wiki with fewer pages'}
@@ -200,7 +200,7 @@ export default function ConfigurationModal({
                     </div>
                   </div>
                   {!isComprehensiveView && (
-                    <div className="ml-2 h-4 w-4 rounded-full bg-[var(--accent-primary)]/20 flex items-center justify-center">
+                    <div className="ms-2 h-4 w-4 rounded-full bg-[var(--accent-primary)]/20 flex items-center justify-center">
                       <div className="h-2 w-2 rounded-full bg-[var(--accent-primary)]"></div>
                     </div>
                   )}
@@ -262,7 +262,7 @@ export default function ConfigurationModal({
                   placeholder="Enter your authorization code"
                 />
                  <div className="flex items-center mt-2 text-xs text-[var(--muted)]">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1 text-[var(--muted)]"
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 me-1 text-[var(--muted)]"
                     fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
                       d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />

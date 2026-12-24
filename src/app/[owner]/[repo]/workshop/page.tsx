@@ -306,6 +306,7 @@ Make the workshop content in ${language === 'en' ? 'English' :
   language === "pt-br" ? "Brazilian Portuguese (Português Brasileiro)" :
   language === "fr" ? "Français (French)" :
   language === "ru" ? "Русский (Russian)" :
+  language === "ar" ? "العربية (Arabic)" :
   'English'} language.`
         }]
       };
@@ -574,7 +575,7 @@ Estimated time: 20-30 minutes | Combines concepts from all exercises
               href={`/${owner}/${repo}${window.location.search}`}
               className="flex items-center text-[var(--foreground)] hover:text-[var(--accent-primary)] transition-colors"
             >
-              <FaArrowLeft className="mr-2" />
+              <FaArrowLeft className="me-2" />
               <span>{messages.workshop?.backToWiki || 'Back to Wiki'}</span>
             </Link>
             <h1 className="text-xl font-bold text-[var(--accent-primary)]">

@@ -15,6 +15,7 @@ LANGUAGE_NAMES: dict[str, str] = {
     "pt-br": "Brazilian Portuguese (Português Brasileiro)",
     "fr": "Français (French)",
     "ru": "Русский (Russian)",
+    "ar": "العربية (Arabic)",
 }
 
 
