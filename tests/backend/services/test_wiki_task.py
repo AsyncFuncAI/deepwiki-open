@@ -322,3 +322,31 @@ async def test_generate_page_keeps_closing_fence_of_trailing_code_block(monkeypa
     out = await wt._generate_page(_req(), page)
 
     assert out.content.endswith("```mermaid\ngraph TD\n  A --> B\n```")
+
+
+async def test_page_provider_error_retries_then_placeholder(monkeypatch):
+    """Regression: provider failures raised by research_chat must reach the
+    retry wrapper — previously the error string was yielded as content, so
+    retries never fired and error text was baked into the wiki page."""
+    from api.services.research import ModelCallError
+
+    monkeypatch.setattr(wt, "repo_index_exist", lambda repo: True)
+    monkeypatch.setattr(wt, "WIKI_PAGE_RETRIES", 1)
+    calls = {"n": 0}
+
+    async def failing_chat(request):
+        calls["n"] += 1
+
+        async def gen():
+            raise ModelCallError("Error with stub API: upstream died")
+            yield  # pragma: no cover - async generator marker
+
+        return gen()
+
+    monkeypatch.setattr(wt, "research_chat", failing_chat)
+
+    out = await wt._generate_page_with_retry(_req(), _structure(1).pages[0])
+
+    assert calls["n"] == 2  # initial attempt + one retry
+    assert "Error generating content:" in out.content
+    assert "Error with stub API: upstream died" in out.content

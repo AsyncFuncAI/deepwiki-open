@@ -196,3 +196,17 @@ def test_parse_truncated_response_decodes_entities():
     assert [p.title for p in s.pages] == ["Q&A and Troubleshooting"]
     assert s.pages[0].filePaths == ["docs/build&test.md"]
     assert [sec.title for sec in s.sections] == ["Build & Test"]
+
+
+def test_parse_wiki_structure_error_includes_received_snippet():
+    """The failure message must show what was actually received — it is often
+    an upstream error string rather than model output, and the old message
+    gave no hint of that."""
+    with pytest.raises(ValueError) as exc_info:
+        parse_wiki_structure(
+            "Error with stub API: Model 'qwen-plus' is not in the catalog.",
+            comprehensive=False,
+        )
+    msg = str(exc_info.value)
+    assert "No valid <wiki_structure> XML found" in msg
+    assert "not in the catalog" in msg
