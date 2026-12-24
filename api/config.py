@@ -131,6 +131,21 @@ def replace_env_placeholders(
 DEFAULT_CONFIG_DIR = Path(__file__).parent / "config"
 
 
+def _set_native_openai_default(config):
+    # OpenAI-compatible gateways can have a different model catalog.
+    base_url = os.getenv("OPENAI_BASE_URL", "").rstrip("/")
+    if base_url and base_url != "https://api.openai.com/v1":
+        return
+
+    provider = config.get("providers", {}).get("openai")
+    if provider and provider.get("default_model") == "gpt-5-nano":
+        default_model = "gpt-6-luna"
+        provider["default_model"] = default_model
+        # The first model is also the default selection in the UI.
+        models = provider["models"]
+        provider["models"] = {default_model: models.get(default_model, {}), **models}
+
+
 # Load JSON configuration file
 def load_json_config(filename):
     try:
@@ -155,6 +170,11 @@ def load_json_config(filename):
         with open(config_path, "r", encoding="utf-8") as f:
             config = json.load(f)
             config = replace_env_placeholders(config)
+            if config_path == DEFAULT_CONFIG_DIR / filename and filename in (
+                "generator.json",
+                "generator.litellm.json",
+            ):
+                _set_native_openai_default(config)
             return config
     except Exception as e:
         logger.error(f"Error loading configuration file {filename}: {str(e)}")
