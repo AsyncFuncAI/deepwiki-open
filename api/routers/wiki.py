@@ -2,6 +2,7 @@ import asyncio
 import os
 import re
 from datetime import datetime
+from pathlib import Path
 from typing import Optional, Literal
 from urllib.parse import quote
 
@@ -107,6 +108,11 @@ async def get_local_repo_structure(
             },
         )
 
+    # This route is public. Only serve exact, operator-designated public trees.
+    allowed = os.getenv("DEEPWIKI_PUBLIC_LOCAL_REPOS", "").split(os.pathsep)
+    if path not in allowed or not os.path.isabs(path) or os.path.realpath(path) != path:
+        return JSONResponse(status_code=403, content={"error": "Repository unavailable"})
+
     if not os.path.isdir(path):
         return JSONResponse(
             status_code=404, content={"error": f"Directory not found: {path}"}
@@ -128,6 +134,9 @@ async def get_local_repo_structure(
                 and d != ".venv"
             ]
             for file in files:
+                source = Path(root) / file
+                if source.is_symlink() or not source.is_file():
+                    continue
                 if file.startswith(".") or file == "__init__.py" or file == ".DS_Store":
                     continue
                 rel_dir = os.path.relpath(root, path)
