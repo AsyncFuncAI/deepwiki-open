@@ -4,7 +4,7 @@ from fastapi.websockets import WebSocketState
 
 from api.logger import get_logger
 from api.schemas import ChatCompletionRequest
-from api.services.research import RepoNotIndexedError, research_chat
+from api.services.research import ModelCallError, RepoNotIndexedError, research_chat
 
 logger = get_logger(__name__)
 
@@ -42,6 +42,11 @@ async def handle_websocket_chat(websocket: WebSocket):
         logger.info("WebSocket disconnected")
     except RepoNotIndexedError as e:
         await _send_if_connect(websocket, str(e))
+    except ModelCallError as e:
+        try:
+            await _send_if_connect(websocket, f"Error: {e}")
+        except Exception:
+            pass
     except ValueError as e:
         if "No valid documents with embeddings found" in str(e):
             txt_message = "Error: No valid document embeddings found. This may be due to embedding size inconsistencies or API errors during document processing. Please try again or check your repository content."
@@ -104,9 +109,21 @@ async def chat_completions_stream(request: ChatCompletionRequest):
                 status_code=500, detail=f"Error preparing retriever: {str(e)}"
             )
 
+    async def _stream_with_error_handling(aiter):
+        # Provider failures surface as ModelCallError during iteration —
+        # StreamingResponse consumes the iterator outside the try/except
+        # above — so translate them into a final error chunk, matching the
+        # WebSocket endpoint's behavior.
+        try:
+            async for chunk in aiter:
+                yield chunk
+        except ModelCallError as e:
+            logger.error("Error in streaming chat completion: %s", str(e))
+            yield f"\nError: {e}"
+
     try:
         return StreamingResponse(
-            async_respond,
+            _stream_with_error_handling(async_respond),
             media_type="text/event-stream",
         )
 

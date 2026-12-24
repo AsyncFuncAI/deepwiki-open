@@ -91,3 +91,81 @@ async def test_prompt_keeps_own_turns_in_order_and_excludes_last_question(stream
     ) in prompt
     assert "<user>Q3</user>" not in prompt
     assert "<query>\nQ3\n</query>" in prompt
+
+
+# --------------------------------------------------------------------------- #
+# Provider failures must raise ModelCallError — never yield error text as content
+# (yielding defeated wiki-page retries and baked error strings into pages)
+# --------------------------------------------------------------------------- #
+
+def _single_user_request() -> ChatCompletionRequest:
+    return ChatCompletionRequest(
+        repo_url="https://github.com/o/r",
+        messages=[ChatMessage(role="user", content="hi")],
+    )
+
+
+async def test_provider_error_raises_model_call_error(streamer, monkeypatch):
+    class _Failing:
+        provider = "stub"
+        error_hint = None
+
+        async def respond_stream(self, prompt):
+            raise RuntimeError("upstream died")
+            yield  # pragma: no cover - makes respond_stream an async generator
+
+    monkeypatch.setattr(
+        research.ChatStreamer, "create", lambda **kwargs: _Failing()
+    )
+
+    with pytest.raises(research.ModelCallError) as exc_info:
+        async for _ in await research.research_chat(_single_user_request()):
+            pass
+    assert "Error with stub API: upstream died" in str(exc_info.value)
+
+
+async def test_chunks_yielded_before_provider_error(streamer, monkeypatch):
+    """Content streamed before the failure is still delivered; the error raises after."""
+
+    class _MidStreamFailure:
+        provider = "stub"
+        error_hint = None
+
+        async def respond_stream(self, prompt):
+            yield "partial "
+            raise RuntimeError("mid-stream death")
+
+    monkeypatch.setattr(
+        research.ChatStreamer, "create", lambda **kwargs: _MidStreamFailure()
+    )
+
+    collected = []
+    with pytest.raises(research.ModelCallError):
+        async for chunk in await research.research_chat(_single_user_request()):
+            collected.append(chunk)
+    assert collected == ["partial "]
+
+
+async def test_token_limit_fallback_failure_raises_model_call_error(
+    streamer, monkeypatch
+):
+    prompts = []
+
+    class _TooLarge:
+        provider = "stub"
+        error_hint = None
+
+        async def respond_stream(self, prompt):
+            prompts.append(prompt)
+            raise RuntimeError("maximum context length exceeded")
+            yield  # pragma: no cover
+
+    monkeypatch.setattr(
+        research.ChatStreamer, "create", lambda **kwargs: _TooLarge()
+    )
+
+    with pytest.raises(research.ModelCallError) as exc_info:
+        async for _ in await research.research_chat(_single_user_request()):
+            pass
+    assert "too large" in str(exc_info.value)
+    assert len(prompts) == 2  # original + simplified-prompt retry

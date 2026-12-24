@@ -196,7 +196,14 @@ def parse_wiki_structure(text: str, comprehensive: bool) -> WikiStructureModel:
         # the complete <section>/<page> blocks instead of failing the whole task.
         open_match = re.search(r"<wiki_structure>[\s\S]*", text)
         if not open_match:
-            raise ValueError("No valid <wiki_structure> XML found in response")
+            # Include a snippet of what we actually received: the response is
+            # often an upstream error message rather than model output, and the
+            # old error gave no hint of that.
+            snippet = text.strip()[:200]
+            raise ValueError(
+                "No valid <wiki_structure> XML found in response "
+                f"(received {len(text)} chars, starts with: {snippet!r})"
+            )
         logger.warning(
             "Response appears truncated (missing </wiki_structure>); "
             "salvaging complete blocks."

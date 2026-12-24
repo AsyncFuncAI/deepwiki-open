@@ -31,6 +31,18 @@ class RepoNotIndexedError(ValueError):
     """Raised when a chat request arrives before the repo has been indexed."""
 
 
+class ModelCallError(Exception):
+    """Raised when the underlying LLM/provider call fails.
+
+    Historically the error string was yielded into the chunk stream as if it
+    were model output. That silently corrupted programmatic consumers: the
+    wiki pipeline parsed error text as model output (misleading "no
+    <wiki_structure> XML" failures) and page retries never triggered, baking
+    error strings into generated wiki pages. Chat endpoints catch this error
+    and render it as a user-facing message, preserving the old UX.
+    """
+
+
 _RAG_CACHE = {}
 
 
@@ -275,16 +287,16 @@ async def research_chat(
                         yield chunk
                 except Exception as e2:
                     logger.error("Error in fallback streaming response: %s", str(e2))
-                    yield (
-                        "\nI apologize, but your request is too large for me to process. "
+                    raise ModelCallError(
+                        "I apologize, but your request is too large for me to process. "
                         "Please try a shorter query or break it into smaller parts."
-                    )
+                    ) from e2
             else:
                 error_str = f"Error with {streamer.provider} API: {e}"
                 logger.error(error_str, exc_info=True)
                 if streamer.error_hint:
                     error_str += f"\n\n{streamer.error_hint}"
-                yield "\n" + error_str
+                raise ModelCallError(error_str) from e
 
     model_config = get_model_config(request.provider, request.model)["model_kwargs"]
     chat_streamer = ChatStreamer.create(
