@@ -369,7 +369,19 @@ if lang_config:
     configs["lang_config"] = lang_config
 
 
-def get_model_config(provider="google", model=None):
+def resolve_provider(provider: str | None) -> str:
+    """Resolve an optional provider name to a provider this deployment has.
+
+    An omitted provider means "use whatever this deployment is configured for".
+    Hardcoding "google" there broke every install that has no Google key, e.g.
+    opening a wiki page without ``?provider=`` in the URL.
+    """
+    if provider:
+        return provider
+    return configs.get("default_provider") or "google"
+
+
+def get_model_config(provider: str = "", model=None):
     """
     Get configuration for the specified provider and model
 
@@ -383,6 +395,8 @@ def get_model_config(provider="google", model=None):
     # Get provider configuration
     if "providers" not in configs:
         raise ValueError("Provider configuration not loaded")
+
+    provider = resolve_provider(provider)
 
     provider_config = configs["providers"].get(provider)
     if not provider_config:

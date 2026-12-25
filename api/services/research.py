@@ -3,7 +3,7 @@ from collections.abc import AsyncIterator, Callable
 from functools import partial
 
 from api.chat import ChatStreamer, is_token_limit_error, prompt_builder
-from api.config import configs, get_model_config
+from api.config import configs, get_model_config, resolve_provider
 from api.logger import get_logger
 from api.prompts import (
     DEEP_RESEARCH_FINAL_ITERATION_PROMPT,
@@ -37,11 +37,15 @@ _RAG_CACHE = {}
 async def prepare_repo_index(
     request: RepoRequestBase,
 ) -> RAG:
+    # Same rule as research_chat: an omitted provider means the deployment
+    # default, not Google. The RAG embedder lives on its own provider entry, so
+    # this has to be resolved before it reaches the cache key and the embedder.
+    provider = resolve_provider(request.provider)
     _ck = (
         request.repo_url,
         request.type,
         request.token,
-        request.provider,
+        provider,
         request.model,
         tuple(sorted(request.excluded_dirs or [])),
         tuple(sorted(request.excluded_files or [])),
@@ -53,7 +57,7 @@ async def prepare_repo_index(
         return _RAG_CACHE[_ck]
     rag = await asyncio.to_thread(
         RAG,
-        provider=request.provider,
+        provider=provider,
         model=request.model,
     )
     # Extract custom file filter parameters if provided
@@ -82,11 +86,15 @@ async def prepare_repo_index(
 async def research_chat(
     request: ChatCompletionRequest,
 ) -> AsyncIterator[str]:
+    # Resolve once: the token counter, the model config and the streamer must all
+    # agree, otherwise an omitted provider silently falls back to Google and
+    # fails on installs that only configured another vendor.
+    provider = resolve_provider(request.provider)
     input_too_large = False
     if request.messages and len(request.messages) > 0:
         last_message = request.messages[-1]
         if hasattr(last_message, "content") and last_message.content:
-            tokens = count_tokens(last_message.content, embedder_type=request.provider)
+            tokens = count_tokens(last_message.content, embedder_type=provider)
             logger.info(f"Request size: {tokens} tokens")
             if tokens > MAX_INPUT_TOKENS:
                 logger.warning(
@@ -280,15 +288,19 @@ async def research_chat(
                         "Please try a shorter query or break it into smaller parts."
                     )
             else:
-                error_str = f"Error with {streamer.provider} API: {e}"
+                # Some SDKs raise with an empty message (a missing API key is the
+                # usual cause), which surfaced as "Error with google API: " with
+                # nothing after it. Always show at least the exception type.
+                detail = str(e).strip() or type(e).__name__
+                error_str = f"Error with {provider} API: {detail}"
                 logger.error(error_str, exc_info=True)
                 if streamer.error_hint:
                     error_str += f"\n\n{streamer.error_hint}"
                 yield "\n" + error_str
 
-    model_config = get_model_config(request.provider, request.model)["model_kwargs"]
+    model_config = get_model_config(provider, request.model)["model_kwargs"]
     chat_streamer = ChatStreamer.create(
-        provider=request.provider,
+        provider=provider,
         model=request.model,
         model_config=model_config,
     )

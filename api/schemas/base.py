@@ -10,7 +10,10 @@ class RepoRequestBase(BaseModel):
     repo_url: str = Field(..., description="URL or local path of the repository")
     type: RepoType = Field("github", description="Repository type")
     token: str | None = Field(None, description="PAT for private repositories")
-    provider: str = Field("google", description="Model provider")
+    provider: str = Field(
+        "",
+        description="Model provider; empty means the deployment's default provider",
+    )
     model: str | None = Field(None, description="Model name for the provider")
     language: str = Field("en", description="Language for content generation")
     excluded_dirs: list[str] = Field(

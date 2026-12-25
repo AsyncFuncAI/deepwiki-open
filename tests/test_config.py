@@ -108,3 +108,27 @@ def test_load_json_config_falls_back_to_bundled_file(monkeypatch, tmp_path):
     embedder = config.load_json_config("embedder.json")
     assert "embedder" in embedder
     assert embedder["embedder"]["client_class"] == "OpenAIClient"
+
+
+def test_resolve_provider_uses_configured_default(monkeypatch):
+    import api.config as config
+
+    monkeypatch.setitem(config.configs, "default_provider", "openrouter")
+    assert config.resolve_provider("") == "openrouter"
+    assert config.resolve_provider(None) == "openrouter"
+
+
+def test_resolve_provider_keeps_explicit_choice(monkeypatch):
+    import api.config as config
+
+    monkeypatch.setitem(config.configs, "default_provider", "openrouter")
+    assert config.resolve_provider("openai") == "openai"
+
+
+def test_get_model_config_treats_empty_provider_as_default(monkeypatch):
+    import api.config as config
+
+    monkeypatch.setitem(config.configs, "default_provider", "openrouter")
+    model_config = config.get_model_config("")
+
+    assert model_config["model_client"].__name__ == "OpenRouterClient"
