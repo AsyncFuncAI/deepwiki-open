@@ -78,6 +78,17 @@ The `OPENAI_BASE_URL` variable allows you to specify a custom endpoint for the O
 OPENAI_BASE_URL=https://custom-openai-endpoint.com/v1
 ```
 
+For example, MartLLM (https://martllm.com) is an OpenAI-compatible gateway. Point `OPENAI_BASE_URL`
+at it, use your MartLLM key as `OPENAI_API_KEY`, and pick the `openai` provider with a MartLLM model id:
+
+```
+OPENAI_API_KEY=your_martllm_api_key
+OPENAI_BASE_URL=https://api.martllm.com/v1
+```
+
+Model ids keep their `vendor/model` form, for example `deepseek/deepseek-v3.2` or
+`anthropic/claude-sonnet-4.6`.
+
 ##### Configuration Files
 DeepWiki now uses JSON configuration files to manage various system components instead of hardcoded values:
 
