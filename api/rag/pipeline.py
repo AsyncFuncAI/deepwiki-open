@@ -1,6 +1,8 @@
 import os
 from pathlib import Path
 
+import numpy as np
+
 import adalflow as adal
 import tiktoken
 from adalflow.components.data_process import TextSplitter, ToEmbeddings
@@ -249,6 +251,30 @@ def prepare_data_pipeline(embedder_type: str = None, is_ollama_embedder: bool = 
     return data_transformer
 
 
+def count_chunks_without_embeddings(documents: List[Document]) -> int:
+    """
+    Count transformed chunks that have no usable embedding vector.
+
+    A chunk counts as missing when its `vector` attribute is absent, None,
+    or empty (length 0, or a 0-shape ndarray).
+    """
+    missing = 0
+    for doc in documents:
+        vector = getattr(doc, "vector", None)
+        if vector is None:
+            missing += 1
+            continue
+        try:
+            if hasattr(vector, "shape"):
+                if len(vector.shape) == 0 or int(np.prod(vector.shape)) == 0:
+                    missing += 1
+            elif hasattr(vector, "__len__") and len(vector) == 0:
+                missing += 1
+        except Exception:
+            missing += 1
+    return missing
+
+
 def transform_documents_and_save_to_db(
     documents: List[Document],
     db_path: str,
@@ -274,6 +300,21 @@ def transform_documents_and_save_to_db(
     db.register_transformer(transformer=data_transformer, key="split_and_embed")
     db.load(documents)
     db.transform(key="split_and_embed")
+    transformed = db.get_transformed_data(key="split_and_embed")
+    missing = count_chunks_without_embeddings(transformed)
+    if missing:
+        logger.error(
+            "Post-validation failed: %s of %s transformed chunks have no embedding "
+            "vector; not saving an incomplete index to %s",
+            missing,
+            len(transformed),
+            db_path,
+        )
+        raise RuntimeError(
+            f"{missing} of {len(transformed)} transformed chunks have no embedding "
+            f"vector. The embedder silently dropped chunks; refusing to persist an "
+            f"incomplete index to {db_path}."
+        )
     os.makedirs(os.path.dirname(db_path), exist_ok=True)
     db.save_state(filepath=db_path)
     return db
