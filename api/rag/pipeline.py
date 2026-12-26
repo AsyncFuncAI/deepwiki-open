@@ -8,6 +8,7 @@ from adalflow.core.db import LocalDB
 from adalflow.core.types import Document, List
 
 from api.config import (
+    NAME_PREFIX_CODE_FILES,
     configs,
     get_embedder,
     iterate_files,
@@ -134,7 +135,9 @@ def read_all_documents(
                 continue
 
             file_ext = file_path.suffix.lower()
-            is_code = file_ext in code_extensions
+            is_code = file_ext in code_extensions or file_path.name.startswith(
+                NAME_PREFIX_CODE_FILES
+            )
             # Determine if this is an implementation file
             if is_code:
                 is_implementation = (

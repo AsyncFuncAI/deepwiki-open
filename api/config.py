@@ -334,6 +334,8 @@ def load_lang_config():
 # Initialize empty configuration
 configs = {}
 
+NAME_PREFIX_CODE_FILES = ("Dockerfile",)
+
 # Load all configuration files
 generator_config = load_generator_config()
 embedder_config = load_embedder_config()
@@ -518,7 +520,10 @@ def iterate_files(
     for p in Path(root_dir).rglob("*"):
         if not p.is_file():
             continue
-        if extensions and p.suffix.lower() not in extensions:
+        if extensions and (
+            p.suffix.lower() not in extensions
+            and not any(p.name.startswith(prefix) for prefix in NAME_PREFIX_CODE_FILES)
+        ):
             continue
         relative_path = p.relative_to(root_dir)
         if _should_process_file(
