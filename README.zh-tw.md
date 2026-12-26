@@ -2,7 +2,7 @@
 
 ![DeepWiki 橫幅](screenshots/Deepwiki.png)
 
-**DeepWiki** 可以為任何 GitHub、GitLab 或 BitBucket 程式碼儲存庫自動建立美觀、互動式的 Wiki！只需輸入儲存庫名稱，DeepWiki 將：
+**DeepWiki** 可以為任何 GitHub、GitLab、Bitbucket 或 Gitee 程式碼儲存庫自動建立美觀、互動式的 Wiki！只需輸入儲存庫名稱，DeepWiki 將：
 
 1. 分析程式碼結構
 2. 產生全面的文件
@@ -19,7 +19,7 @@
 
 ## ✨ 特點
 
-- **即時文件**：幾秒鐘內將任何 GitHub、GitLab 或 BitBucket 儲存庫轉換為 Wiki
+- **即時文件**：幾秒鐘內將任何 GitHub、GitLab、Bitbucket 或 Gitee 儲存庫轉換為 Wiki
 - **私人儲存庫支援**：使用個人存取權杖安全存取私人儲存庫
 - **智慧分析**：AI 驅動的程式碼結構和關係理解
 - **精美圖表**：自動產生 Mermaid 圖表視覺化架構和資料流
@@ -104,7 +104,7 @@ yarn dev
 #### 步驟 4：使用 DeepWiki！
 
 1. 在瀏覽器中開啟 [http://localhost:3000](http://localhost:3000)
-2. 輸入 GitHub、GitLab 或 Bitbucket 儲存庫（如 `https://github.com/openai/codex`、`https://github.com/microsoft/autogen`、`https://gitlab.com/gitlab-org/gitlab` 或 `https://bitbucket.org/redradish/atlassian_app_versions`）
+2. 輸入 GitHub、GitLab、Bitbucket 或 Gitee 儲存庫（如 `https://github.com/openai/codex`、`https://github.com/microsoft/autogen`、`https://gitlab.com/gitlab-org/gitlab`、`https://bitbucket.org/redradish/atlassian_app_versions` 或 `https://gitee.com/owner/repo`）
 3. 對於私人儲存庫，點擊「+ 新增存取權杖」並輸入您的 GitHub 或 GitLab 個人存取權杖
 4. 點擊「產生 Wiki」，見證奇蹟的發生！
 
@@ -112,7 +112,7 @@ yarn dev
 
 DeepWiki 使用 AI 來：
 
-1. 複製並分析 GitHub、GitLab 或 Bitbucket 儲存庫（包括使用權杖驗證的私人儲存庫）
+1. 複製並分析 GitHub、GitLab、Bitbucket 或 Gitee 儲存庫（包括使用權杖驗證的私人儲存庫）
 2. 建立程式碼嵌入用於智慧檢索
 3. 使用上下文感知 AI 產生文件（使用 Google Gemini、OpenAI、OpenRouter 或本機 Ollama 模型）
 4. 建立視覺化圖表解釋程式碼關係
@@ -122,7 +122,7 @@ DeepWiki 使用 AI 來：
 
 ```mermaid
 graph TD
-    A[使用者輸入 GitHub/GitLab/Bitbucket 儲存庫] --> AA{私人儲存庫?}
+    A[使用者輸入 GitHub/GitLab/Bitbucket/Gitee 儲存庫] --> AA{私人儲存庫?}
     AA -->|是| AB[新增存取權杖]
     AA -->|否| B[複製儲存庫]
     AB --> B
@@ -517,6 +517,7 @@ DeepWiki 支援多個 AI 模型提供商：
 - **GitHub**：公開和私人儲存庫
 - **GitLab**：GitLab.com 和自主託管實例
 - **Bitbucket**：Atlassian 託管的儲存庫
+- **Gitee**：Gitee 託管的儲存庫
 
 ## 📚 API 端點
 
@@ -525,7 +526,7 @@ DeepWiki 支援多個 AI 模型提供商：
 - **描述**：檢索快取的 Wiki 資料
 - **參數**：
   - `repo`: 儲存庫識別符
-  - `platform`: git 平台（github、gitlab、bitbucket）
+  - `platform`: git 平台（github、gitlab、bitbucket、gitee）
 
 ### `/export/wiki`
 - **方法**：GET
@@ -547,7 +548,7 @@ DeepWiki 支援多個 AI 模型提供商：
 
 ### 產生問題
 - **「產生 Wiki 時出錯」**：對於非常大的儲存庫，請先嘗試較小的儲存庫
-- **「無效的儲存庫格式」**：確保您使用有效的 GitHub、GitLab 或 Bitbucket URL 格式
+- **「無效的儲存庫格式」**：確保您使用有效的 GitHub、GitLab、Bitbucket 或 Gitee URL 格式
 - **「無法擷取儲存庫結構」**：對於私人儲存庫，確保您輸入了具有適當權限的有效個人存取權杖
 - **「圖表轉譯錯誤」**：應用程式將自動嘗試修復損壞的圖表
 

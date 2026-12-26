@@ -2,7 +2,7 @@
 
 ![DeepWiki Banner](screenshots/Deepwiki.png)
 
-**DeepWiki** é minha própria tentativa de implementação do DeepWiki, que cria automaticamente wikis bonitas e interativas para qualquer repositório GitHub, GitLab ou BitBucket! Basta inserir o nome de um repositório, e o DeepWiki irá:
+**DeepWiki** é minha própria tentativa de implementação do DeepWiki, que cria automaticamente wikis bonitas e interativas para qualquer repositório GitHub, GitLab, Bitbucket ou Gitee! Basta inserir o nome de um repositório, e o DeepWiki irá:
 
 1. Analisar a estrutura do código
 2. Gerar documentação abrangente
@@ -19,7 +19,7 @@
 
 ## ✨ Recursos
 
-- **Documentação Instantânea**: Transforme qualquer repositório GitHub, GitLab ou BitBucket em uma wiki em segundos
+- **Documentação Instantânea**: Transforme qualquer repositório GitHub, GitLab, Bitbucket ou Gitee em uma wiki em segundos
 - **Suporte a Repositórios Privados**: Acesse repositórios privados com segurança usando tokens de acesso pessoal
 - **Análise Inteligente**: Compreensão da estrutura e relacionamentos do código com IA
 - **Diagramas Bonitos**: Diagramas Mermaid automáticos para visualizar arquitetura e fluxo de dados
@@ -97,7 +97,7 @@ yarn dev
 #### Passo 4: Use o DeepWiki!
 
 1. Abra [http://localhost:3000](http://localhost:3000) no seu navegador
-2. Insira um repositório GitHub, GitLab ou Bitbucket (como `https://github.com/openai/codex`, `https://github.com/microsoft/autogen`, `https://gitlab.com/gitlab-org/gitlab`, ou `https://bitbucket.org/redradish/atlassian_app_versions`)
+2. Insira um repositório GitHub, GitLab, Bitbucket ou Gitee (como `https://github.com/openai/codex`, `https://github.com/microsoft/autogen`, `https://gitlab.com/gitlab-org/gitlab`, `https://bitbucket.org/redradish/atlassian_app_versions` ou `https://gitee.com/owner/repo`)
 3. Para repositórios privados, clique em "+ Adicionar tokens de acesso" e insira seu token de acesso pessoal do GitHub ou GitLab
 4. Clique em "Gerar Wiki" e veja a mágica acontecer!
 
@@ -105,7 +105,7 @@ yarn dev
 
 O DeepWiki usa IA para:
 
-1. Clonar e analisar o repositório GitHub, GitLab ou Bitbucket (incluindo repositórios privados com autenticação por token)
+1. Clonar e analisar o repositório GitHub, GitLab, Bitbucket ou Gitee (incluindo repositórios privados com autenticação por token)
 2. Criar embeddings do código para recuperação inteligente
 3. Gerar documentação com IA contextual (usando modelos Google Gemini, OpenAI, OpenRouter ou Ollama local)
 4. Criar diagramas visuais para explicar relações de código
@@ -115,7 +115,7 @@ O DeepWiki usa IA para:
 
 ```mermaid
 graph TD
-    A[Usuário insere repo GitHub/GitLab/Bitbucket] --> AA{Repo privado?}
+    A[Usuário insere repo GitHub/GitLab/Bitbucket/Gitee] --> AA{Repo privado?}
     AA -->|Sim| AB[Adicionar token de acesso]
     AA -->|Não| B[Clonar Repositório]
     AB --> B
@@ -489,7 +489,7 @@ Para usar o DeepResearch, simplesmente alterne o interruptor "Pesquisa Aprofunda
 
 ### Problemas de Geração
 - **"Erro ao gerar wiki"**: Para repositórios muito grandes, tente um menor primeiro
-- **"Formato de repositório inválido"**: Certifique-se de que está usando um formato de URL GitHub, GitLab ou Bitbucket válido
+- **"Formato de repositório inválido"**: Certifique-se de que está usando um formato de URL GitHub, GitLab, Bitbucket ou Gitee válido
 - **"Não foi possível buscar a estrutura do repositório"**: Para repositórios privados, certifique-se de ter inserido um token de acesso pessoal válido com as permissões apropriadas
 - **"Erro de renderização de diagrama"**: O aplicativo tentará corrigir automaticamente diagramas quebrados
 
