@@ -1,5 +1,7 @@
 import re
 
+import pytest
+
 from api.services.wiki.content import (
     RepoUrlContext,
     generate_file_url,
@@ -29,6 +31,27 @@ def test_generate_file_url_gitlab():
 def test_generate_file_url_bitbucket():
     ctx = RepoUrlContext("bitbucket", "https://bitbucket.org/o/r", "main")
     assert generate_file_url("a/b.py", ctx) == "https://bitbucket.org/o/r/src/main/a/b.py"
+
+
+@pytest.mark.parametrize("suffix", [".git", "/", ".git/"])
+@pytest.mark.parametrize(
+    "repo_type, repo_url, blob",
+    [
+        ("github", "https://github.com/o/r", "blob/main"),
+        ("gitlab", "https://gitlab.com/group/sub/r", "-/blob/main"),
+        ("bitbucket", "https://bitbucket.org/o/r", "src/main"),
+    ],
+)
+def test_generate_file_url_from_clone_url(repo_type, repo_url, blob, suffix):
+    ctx = RepoUrlContext(repo_type, repo_url + suffix, "main")
+    assert generate_file_url("a/b.py", ctx) == f"{repo_url}/{blob}/a/b.py"
+
+
+def test_generate_file_url_keeps_dot_git_inside_name():
+    ctx = RepoUrlContext("github", "https://github.com/o/o.github.io.git", "main")
+    assert generate_file_url("a.py", ctx) == (
+        "https://github.com/o/o.github.io/blob/main/a.py"
+    )
 
 
 def test_generate_file_url_local_returns_bare_path():

@@ -41,14 +41,17 @@ def generate_file_url(file_path: str, ctx: RepoUrlContext) -> str:
     """
     if ctx.type == "local" or not ctx.repo_url:
         return file_path
+    # The URL is kept as the user typed it, often the clone URL. Web pages live
+    # under the repository URL without a trailing slash or ``.git``.
+    base = ctx.repo_url.rstrip("/").removesuffix(".git")
     path = _quote_git_ref(file_path)
     branch = _quote_git_ref(ctx.default_branch)
     if ctx.type == "github":
-        return f"{ctx.repo_url}/blob/{branch}/{path}"
+        return f"{base}/blob/{branch}/{path}"
     if ctx.type == "gitlab":
-        return f"{ctx.repo_url}/-/blob/{branch}/{path}"
+        return f"{base}/-/blob/{branch}/{path}"
     if ctx.type == "bitbucket":
-        return f"{ctx.repo_url}/src/{branch}/{path}"
+        return f"{base}/src/{branch}/{path}"
     return file_path
 
 
