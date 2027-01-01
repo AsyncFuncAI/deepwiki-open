@@ -34,11 +34,11 @@ class LiteLLMClient(OpenAIClient):
         env_base_url_name: str = "LITELLM_BASE_URL",
         env_api_key_name: str = "LITELLM_API_KEY",
     ):
-        resolved_base_url = base_url or os.getenv(
-            env_base_url_name, "http://localhost:4000"
-        )
+        resolved_base_url = (
+            base_url or os.getenv(env_base_url_name, "http://localhost:4000")
+        ).rstrip("/")
         if not resolved_base_url.endswith("/v1"):
-            resolved_base_url = f"{resolved_base_url.rstrip('/')}/v1"
+            resolved_base_url += "/v1"
         # adalflow >= 1.1 removed `chat_completion_parser` and
         # `env_base_url_name` from OpenAIClient.__init__ (parsers replaced by
         # Response-API parsers; the base url is resolved above). Keep

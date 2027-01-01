@@ -168,16 +168,19 @@ class _OpenAICompatStreamer(ChatStreamer):
             # adalflow < 1.1 streams Chat Completions chunks; adalflow >= 1.1
             # streams Responses API events. Handle both so the
             # openai/litellm/azure streamers keep working. #657
+            event = getattr(chunk, "type", None)
+            if event in ("error", "response.failed", "response.incomplete") or (
+                getattr(chunk, "error", None) is not None
+            ):
+                raise RuntimeError("The model stream ended without a complete answer.")
+
             choices = getattr(chunk, "choices", None)
             if choices:
-                if (
-                    choices[0].delta is not None
-                    and choices[0].delta.content is not None
-                ):
-                    yield choices[0].delta.content
-            elif getattr(chunk, "type", None) == "response.output_text.delta":
-                # Other events (reasoning, refusals, tool calls) also carry a
-                # string `.delta`; only this one is answer text.
+                delta = choices[0].delta
+                if delta is not None and delta.content is not None:
+                    yield delta.content
+            elif event == "response.output_text.delta":
+                # Reasoning and tool calls can carry a delta too.
                 yield chunk.delta
 
 
