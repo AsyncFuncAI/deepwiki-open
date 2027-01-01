@@ -130,7 +130,7 @@ export default function ConfigurationModal({
               <label className="block text-sm font-medium text-[var(--foreground)] mb-2">
                 {t.form?.repository || 'Repository'}
               </label>
-              <div className="bg-[var(--background)]/70 p-3 rounded-md border border-[var(--border-color)] text-sm text-[var(--foreground)]">
+              <div className="bg-[var(--background)]/70 p-3 rounded-md border border-[var(--border-color)] text-sm text-[var(--foreground)] [overflow-wrap:anywhere]">
                 {repositoryInput}
               </div>
             </div>

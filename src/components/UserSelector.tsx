@@ -278,9 +278,22 @@ next.config.js
 
         {/* Provider Selection */}
         <div>
-          <label htmlFor="provider-dropdown" className="block text-xs font-medium text-[var(--foreground)] mb-1.5">
-            {t.form?.modelProvider || 'Model Provider'}
-          </label>
+          <div className="mb-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs font-medium">
+            <label htmlFor="provider-dropdown" className="text-[var(--foreground)]">
+              {t.form?.modelProvider || 'Model Provider'}
+            </label>
+            {provider === 'xindu' && (
+              <a
+                href="https://xindu.xyz"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-6 items-center gap-1 rounded-sm text-[var(--link-color)] underline-offset-4 hover:underline focus-visible:outline-2"
+              >
+                {t.form?.getApiKey || 'Get API key'}
+                <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </div>
           <select
             id="provider-dropdown"
             value={provider}

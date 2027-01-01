@@ -45,6 +45,7 @@
       "providerGoogle": "Google",
       "providerOpenAI": "OpenAI",
       "providerOpenRouter": "OpenRouter",
+      "getApiKey": "Obtenir une clé API",
       "providerOllama": "Ollama (Local)",
       "localOllama": "Modèle Ollama local",
       "experimental": "Expérimental",

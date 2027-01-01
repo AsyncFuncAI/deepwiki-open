@@ -15,6 +15,7 @@ from api.clients import (
     OllamaClient,
     OpenAIClient,
     OpenRouterClient,
+    XinduClient,
 )
 from api.logger import get_logger
 
@@ -74,6 +75,7 @@ CLIENT_CLASSES = {
     OpenAIClient.__name__: OpenAIClient,
     LiteLLMClient.__name__: LiteLLMClient,
     OpenRouterClient.__name__: OpenRouterClient,
+    XinduClient.__name__: XinduClient,
     OllamaClient.__name__: OllamaClient,
     BedrockClient.__name__: BedrockClient,
     AzureAIClient.__name__: AzureAIClient,
@@ -87,6 +89,7 @@ _DEFAULT_PROVIDER_MAP = {
     "openai": OpenAIClient,
     "litellm": LiteLLMClient,
     "openrouter": OpenRouterClient,
+    "xindu": XinduClient,
     "ollama": OllamaClient,
     "bedrock": BedrockClient,
     "azure": AzureAIClient,

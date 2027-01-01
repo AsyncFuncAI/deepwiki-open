@@ -203,6 +203,16 @@ class OpenAIChatStreamer(_OpenAICompatStreamer):
         return OpenAIClient()
 
 
+class XinduChatStreamer(_OpenAICompatStreamer):
+    provider = "xindu"
+    error_hint = "Check XINDU_API_KEY and the selected model on the server."
+
+    def _build_client(self):
+        from api.clients import XinduClient
+
+        return XinduClient()
+
+
 class AzureChatStreamer(_OpenAICompatStreamer):
     provider = "azure"
     error_hint = (

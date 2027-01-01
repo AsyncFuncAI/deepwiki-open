@@ -45,6 +45,7 @@
     "providerGoogle": "Google",
     "providerOpenAI": "OpenAI",
     "providerOpenRouter": "OpenRouter",
+    "getApiKey": "API キーを取得",
     "providerOllama": "Ollama（ローカル）",
     "localOllama": "ローカルOllamaモデル",
     "experimental": "実験的",
