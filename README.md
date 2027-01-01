@@ -42,6 +42,10 @@ kubectl -n deepwiki port-forward svc/deepwiki-deepwiki-open 3000:3000 8001:8001
 
 See the [chart README](charts/deepwiki-open/README.md) for Ingress, Gateway API and all values.
 
+## Optional text providers
+
+The [API setup guide](api/README.md) covers Google, OpenAI, OpenRouter, Xindu and local Ollama. For Xindu, [get an API key](https://xindu.xyz), set `XINDU_API_KEY` on the server and choose Xindu in the model picker. Configure embeddings separately.
+
 ## 🤝 Contributing
 
 Contributions are welcome! Feel free to:

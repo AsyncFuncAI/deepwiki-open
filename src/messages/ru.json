@@ -45,6 +45,7 @@
     "providerGoogle": "Google",
     "providerOpenAI": "OpenAI",
     "providerOpenRouter": "OpenRouter",
+    "getApiKey": "Получить ключ API",
     "providerOllama": "Ollama (локально)",
     "localOllama": "Локальная модель Ollama",
     "experimental": "Экспериментально",
